@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-07-03T15:18:38.135Z",
+  "rates": {
+    "usd_rub": {
+      "value": 77.2264,
+      "date": "2026-07-04",
+      "source": "CBR",
+      "market": "OTC",
+      "note": "офиц. курс ЦБ по внебиржевой отчётности (с июня-2024)"
+    },
+    "eur_rub": {
+      "value": 88.0304,
+      "date": "2026-07-04",
+      "source": "CBR",
+      "market": "OTC"
+    },
+    "cny_rub_cbr": {
+      "value": 11.3803,
+      "date": "2026-07-04",
+      "source": "CBR"
+    },
+    "cny_rub_moex": {
+      "value": 11.498,
+      "board": "CNYRUB_TOM",
+      "updated": "2026-07-03 18:18:36",
+      "source": "MOEX"
+    }
+  },
+  "key_rate": {
+    "value": 14.25,
+    "date": "2026-07-03",
+    "source": "CBR"
+  },
+  "money_market": {
+    "ruonia": {
+      "value": 14.26,
+      "date": "2026-07-02",
+      "source": "CBR"
+    }
+  },
+  "oil": {
+    "brent": {
+      "symbol": "BZ=F",
+      "value": 71.94,
+      "date": "2026-07-03",
+      "source": "Yahoo Finance (BZ=F, Brent front-month)"
+    },
+    "urals_proxy": {
+      "value": 59.94,
+      "discount_usd": 12,
+      "based_on": "Brent CB.F − дисконт",
+      "estimate": true,
+      "note": "дисконт-оценка (обновляется из месячных публикаций Минфина/аналитики)"
+    }
+  },
+  "futures": {
+    "si": {
+      "ticker": "Si",
+      "front_secid": "SiU6",
+      "last": 79166,
+      "volume": 1815124,
+      "open_interest_front": 12090816,
+      "open_interest_total": 12534932,
+      "updated": "2026-07-03 18:18:37",
+      "source": "MOEX"
+    },
+    "cr": {
+      "ticker": "CR",
+      "front_secid": "CRU6",
+      "last": 11.723,
+      "volume": 11834468,
+      "open_interest_front": 48211674,
+      "open_interest_total": 50523476,
+      "updated": "2026-07-03 18:18:37",
+      "source": "MOEX"
+    }
+  },
+  "meta": {
+    "errors": [],
+    "note": "Детерминированный слой: курсы/ставка/нефть/OI — только из публичных API (ЦБ, MOEX, stooq). Без LLM."
+  }
+}

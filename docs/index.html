@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RU-FX Flow Monitor — USD/RUB · CNY/RUB</title>
+  <meta name="description" content="Факторный леджер потоков валюты в РФ, направленный вердикт по USD/RUB и CNY/RUB на месяц вперёд, трек-рекорд. Исследовательский инструмент, не инвестрекомендация." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E5A6A'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3E%E2%82%BD%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">RU-FX Flow Monitor · факторный леджер потоков</p>
+        <h1>USD/RUB · CNY/RUB — вердикт месяца</h1>
+        <p class="muted" style="font-size:13px;margin:4px 0 0">Спрос и предложение валюты в РФ, сведённые в млрд ₽. Направленный прогноз с диапазоном и уверенностью.</p>
+      </div>
+      <div class="updated">
+        <span class="pill" id="month-pill">— </span>
+        <div id="updated-line" style="margin-top:8px">загрузка…</div>
+      </div>
+    </header>
+
+    <!-- 1. Шапка-статус -->
+    <section id="status">
+      <p class="eyebrow">Статус рынка · детерминированные данные</p>
+      <h2>Курсы, ставка, нефть</h2>
+      <p class="section-sub">USD/EUR — внебиржевой рынок (офиц. курс ЦБ по OTC с июня-2024); биржевая ликвидность — в CNY/RUB.</p>
+      <div class="tiles" id="status-tiles"><div class="loading">загрузка курсов…</div></div>
+    </section>
+
+    <!-- 2. Вердикт месяца -->
+    <section id="verdict">
+      <p class="eyebrow">Вердикт на месяц вперёд</p>
+      <h2 id="verdict-title">Вердикт месяца</h2>
+      <p class="section-sub">Направление, диапазон движения, уверенность и внутримесячный паттерн. Свод факторного леджера.</p>
+      <div class="card verdict" id="verdict-card"><div class="loading" style="padding:20px">загрузка вердикта…</div></div>
+    </section>
+
+    <!-- 3. Леджер потоков -->
+    <section id="ledger">
+      <p class="eyebrow">Факторный леджер · млрд ₽-эквивалента</p>
+      <h2>Потоки: спрос против предложения</h2>
+      <p class="section-sub">Серым — факторы без реального FX-потока (напр. замещающие облигации платят в ₽) или не верифицированные. В net учтены только реальные потоки.</p>
+      <div class="card"><div class="ledger-grid" id="ledger-grid"><div class="loading">загрузка леджера…</div></div>
+        <div id="net-banner"></div>
+      </div>
+    </section>
+
+    <!-- 4. Календарь событий -->
+    <section id="calendar">
+      <p class="eyebrow">Календарь месяца</p>
+      <h2>События-драйверы</h2>
+      <p class="section-sub">Погашения ≥ порога (с ISIN и ссылками), налоговая неделя, заседание ЦБ, публикация Минфина, ОПЕК+.</p>
+      <div class="card"><div class="timeline" id="timeline"><div class="loading">загрузка календаря…</div></div></div>
+    </section>
+
+    <!-- 5. Сезонность -->
+    <section id="seasonality">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div>
+          <p class="eyebrow">Сезонность · доходность месяц-к-месяцу с 2013</p>
+          <h2>Исторический паттерн по месяцам</h2>
+          <p class="section-sub">Реальные данные ЦБ. Красный = валюта росла (рубль слабел), зелёный = рубль укреплялся.</p>
+        </div>
+        <div class="toggle" id="seaso-toggle">
+          <button data-cur="usd" class="active">USD/RUB</button>
+          <button data-cur="cny">CNY/RUB</button>
+        </div>
+      </div>
+      <div class="card"><div class="heatmap" id="heatmap"><div class="loading">загрузка сезонности…</div></div>
+        <div class="legend">
+          <span><span class="sw" style="background:var(--pos)"></span>рубль укрепился (курс вниз)</span>
+          <span><span class="sw" style="background:var(--neg)"></span>валюта выросла (рубль слабее)</span>
+          <span>▲/▼ — средний знак месяца · % — доля лет с ростом валюты</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Трек-рекорд -->
+    <section id="track">
+      <p class="eyebrow">Трек-рекорд · честность как фича</p>
+      <h2>Прогноз против факта</h2>
+      <p class="section-sub">Диапазон прогноза (бар) и фактическое движение (точка) по месяцам. Hit-rate и средняя ошибка.</p>
+      <div class="card">
+        <div class="track-head" id="track-head"></div>
+        <div class="track-list" id="track-list"><div class="loading">загрузка трек-рекорда…</div></div>
+      </div>
+    </section>
+
+    <!-- 7. Архив нот -->
+    <section id="notes">
+      <p class="eyebrow">Архив</p>
+      <h2>Месячные ноты</h2>
+      <p class="section-sub">Research-ноты по каждому прогону: разбор факторов с источниками, «что изменит мнение», план мониторинга.</p>
+      <div class="notes-list" id="notes-list"><div class="loading">…</div></div>
+    </section>
+
+    <!-- 8. Плашка -->
+    <div class="disclaimer">
+      <b>Исследовательский инструмент / decision support.</b> Не является индивидуальной инвестиционной рекомендацией.
+      Модель потоков — оценка, не гарантия. Данные платёжного баланса выходят с лагом и уточняются задним числом.
+      Курсы/ставка/нефть/OI — из публичных API (ЦБ РФ, MOEX ISS, Yahoo Finance); факторный рисёрч — экспертная интерпретация с указанием источников.
+      Факторы без верификации помечены «⚠ не верифицировано».
+    </div>
+
+    <footer class="foot">
+      <span>RU-FX Flow Monitor · открытые данные · <a href="https://github.com/" id="repo-link">исходники на GitHub</a></span>
+      <span class="mono" id="gen-line"></span>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

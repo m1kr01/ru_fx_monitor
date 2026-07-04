@@ -1,0 +1,332 @@
+{
+  "month": "2026-07",
+  "generated_at": "2026-07-04T00:00:00.000Z",
+  "currencies": [
+    "USD",
+    "CNY"
+  ],
+  "factors": [
+    {
+      "id": "D1-import",
+      "side": "demand",
+      "category": "import",
+      "name": "Импорт товаров и услуг",
+      "amount_rub_bn": {
+        "low": 2150,
+        "base": 2300,
+        "high": 2450
+      },
+      "timing": "равномерно",
+      "fx_relevance": {
+        "real_flow": true,
+        "note": "главный поток спроса; июль сезонно высокий"
+      },
+      "confidence": 0.5,
+      "sources": [
+        {
+          "url": "https://www.cbr.ru/statistics/macro_itm/svs/",
+          "what": "оценка платёжного баланса ЦБ (лаг ~месяц)"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "D7-minfin-fx-buy",
+      "side": "demand",
+      "category": "minfin_cbr",
+      "name": "Покупки валюты Минфином по бюджетному правилу",
+      "amount_rub_bn": {
+        "low": 100,
+        "base": 120,
+        "high": 150
+      },
+      "timing": "равномерно",
+      "fx_relevance": {
+        "real_flow": true,
+        "note": "с 7 июля покупки сокращены до 5,4 млрд ₽/день (было ~9,9); отсечка Urals $59; знак — ПОКУПКА (спрос)"
+      },
+      "confidence": 0.7,
+      "sources": [
+        {
+          "url": "https://rg.ru/2026/07/03/minfin-pochti-v-dva-raza-sokratit-pokupku-valiuty-i-zolota-v-rezervy.html",
+          "what": "сокращение покупок валюты/золота почти вдвое"
+        },
+        {
+          "url": "https://www.finam.ru/publications/item/tsb-s-1-po-6-iyulya-budet-summarno-zakupat-valyutu-v-obeme-934-mlrd-rubley-v-den-20260629-1019/",
+          "what": "объём операций ЦБ по бюджетному правилу, ₽/день"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "D3-ext-debt-loans",
+      "side": "demand",
+      "category": "loan_repayment",
+      "name": "Погашения валютных кредитов (внешний долг)",
+      "amount_rub_bn": {
+        "low": 180,
+        "base": 250,
+        "high": 350
+      },
+      "timing": "равномерно",
+      "fx_relevance": {
+        "real_flow": true,
+        "note": "часть внутригрупповая/рефинансируется — реальный отток меньше номинала"
+      },
+      "confidence": 0.4,
+      "sources": [
+        {
+          "url": "https://www.cbr.ru/statistics/macro_itm/svs/",
+          "what": "график погашения внешнего долга ЦБ (квартал, помесячно)"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "D4-tourism",
+      "side": "demand",
+      "category": "tourism",
+      "name": "Туризм / сезон отпусков",
+      "amount_rub_bn": {
+        "low": 130,
+        "base": 180,
+        "high": 240
+      },
+      "timing": "равномерно",
+      "fx_relevance": {
+        "real_flow": true,
+        "note": "пик выездного туризма; трансграничные переводы физлиц"
+      },
+      "confidence": 0.5,
+      "sources": [
+        {
+          "url": "https://www.cbr.ru/statistics/macro_itm/svs/",
+          "what": "трансграничные переводы физлиц + сезонность"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "D5-retail",
+      "side": "demand",
+      "category": "retail",
+      "name": "Нетто-покупки валюты населением",
+      "amount_rub_bn": {
+        "low": 40,
+        "base": 90,
+        "high": 150
+      },
+      "timing": "равномерно",
+      "fx_relevance": {
+        "real_flow": true,
+        "note": "в месяцы ослабления рубля физлица склонны к нетто-покупкам"
+      },
+      "confidence": 0.4,
+      "sources": [
+        {
+          "url": "https://www.cbr.ru/analytics/finstab/ovr/",
+          "what": "Обзор рисков финансовых рынков — нетто-операции физлиц (нужна свежая редакция)"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "D6-speculative",
+      "side": "demand",
+      "category": "speculative",
+      "name": "Спекулятивное позиционирование (Si/CR)",
+      "amount_rub_bn": {
+        "low": 0,
+        "base": 60,
+        "high": 150
+      },
+      "timing": "равномерно",
+      "fx_relevance": {
+        "real_flow": true,
+        "note": "оценка по открытому интересу Si/CR (data/latest.json.futures); нетто-длинная по валюте"
+      },
+      "confidence": 0.3,
+      "sources": [
+        {
+          "url": "https://iss.moex.com/iss/engines/futures/markets/forts/securities.json",
+          "what": "OI/цены фьючерсов Si/CR (детерминированный слой)"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "D2-veb-usd",
+      "side": "demand",
+      "category": "bond_redemption",
+      "name": "Погашение ВЭБ ~$550 млн (пример)",
+      "amount_rub_bn": {
+        "low": 40,
+        "base": 42.5,
+        "high": 44
+      },
+      "timing": "2026-07-23",
+      "fx_relevance": {
+        "real_flow": false,
+        "note": "ВЭБ обслуживает еврооблигации В РУБЛЯХ по курсу ЦБ через росдепозитарии → прямого спроса на валюту нет. Номинально."
+      },
+      "confidence": 0.3,
+      "sources": [
+        {
+          "url": "https://www.moex.com/ru/bondization/calendar",
+          "what": "календарь облигационных выплат MOEX (дата/ISIN не верифицированы из первоисточника)"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "S1-export",
+      "side": "supply",
+      "category": "export",
+      "name": "Экспортная выручка (конвертация)",
+      "amount_rub_bn": {
+        "low": 1950,
+        "base": 2150,
+        "high": 2350
+      },
+      "timing": "равномерно",
+      "fx_relevance": {
+        "real_flow": true,
+        "note": "Urals ~$60 у отсечки; лаг поступления ~1–1,5 мес; ОТМЕНА обяз. продажи (30.04.2026) → продажи по усмотрению, форс-предложение снизилось"
+      },
+      "confidence": 0.5,
+      "sources": [
+        {
+          "url": "https://minfin.gov.ru/ru/statistics/fedbud/",
+          "what": "нефтегазовые доходы бюджета как прокси экспортной выручки"
+        },
+        {
+          "url": "http://government.ru/news/55932/",
+          "what": "обнуление нормативов обязательной продажи выручки"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "S3-tax",
+      "side": "supply",
+      "category": "tax",
+      "name": "Налоговый период (ЕНП 28-го)",
+      "amount_rub_bn": {
+        "low": 120,
+        "base": 180,
+        "high": 250
+      },
+      "timing": "последняя неделя (25–28 июля)",
+      "fx_relevance": {
+        "real_flow": true,
+        "note": "экспортёры продают валюту под уплату налогов → локальное укрепление рубля в конце месяца"
+      },
+      "confidence": 0.6,
+      "sources": [
+        {
+          "url": "https://www.nalog.gov.ru/rn77/ens/",
+          "what": "ЕНП — единый налоговый платёж, срок 28-го числа"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "S4-carry",
+      "side": "supply",
+      "category": "carry",
+      "name": "Carry trade / привлекательность рублёвой ставки",
+      "amount_rub_bn": {
+        "low": 30,
+        "base": 80,
+        "high": 150
+      },
+      "timing": "равномерно",
+      "fx_relevance": {
+        "real_flow": true,
+        "note": "ключевая ставка 14,25%, RUONIA ~14,3% удерживают рубль и удорожают валютные позиции; доступ нерезидентов ограничен"
+      },
+      "confidence": 0.35,
+      "sources": [
+        {
+          "url": "https://www.cbr.ru/hd_base/keyrate/",
+          "what": "ключевая ставка ЦБ (детерминированный слой data/latest.json)"
+        }
+      ],
+      "verified": false
+    }
+  ],
+  "totals": {
+    "demand_bn": {
+      "low": 2600,
+      "base": 3000,
+      "high": 3490
+    },
+    "supply_bn": {
+      "low": 2100,
+      "base": 2410,
+      "high": 2750
+    },
+    "net_bn": {
+      "low": -1390,
+      "base": -590,
+      "high": 150
+    },
+    "demand_nominal_bn": {
+      "low": 2640,
+      "base": 3042.5,
+      "high": 3534
+    },
+    "supply_nominal_bn": {
+      "low": 2100,
+      "base": 2410,
+      "high": 2750
+    }
+  },
+  "verdict": {
+    "bias": "fx_up",
+    "range_pct": [
+      1,
+      4
+    ],
+    "confidence": 0.55,
+    "intramonth": "слабость валюты в 1-й половине месяца (отпускной/импортный спрос, дивидендные конвертации), локальное укрепление рубля в налоговую неделю 25–28 июля (ЕНП)",
+    "switches": [
+      "заседание ЦБ 25.07.2026 — при заметном снижении ставки давление на рубль вниз усилится",
+      "нефть / ОПЕК+ — Urals у отсечки бюджетного правила $59",
+      "санкционные новости (НКЦ/MOEX, SDN на банки) — риск для конвертации и расчётов",
+      "истечение обязательной продажи выручки (30.04.2026) — меньше форсированного предложения экспортёров"
+    ],
+    "thesis": "Июль сезонно слабый для рубля: с 2013 года курс валюты рос во ВСЕ июли (средн. USD/RUB +3,9%). Пик отпускного и импортного спроса, дивидендные конвертации, отмена обязательной продажи выручки снизила форс-предложение экспортёров, а Минфин по бюджетному правилу покупает валюту. В леджере перевес спроса ~590 млрд ₽ (базовый сценарий).",
+    "antithesis": "Высокая ключевая ставка 14,25% и RUONIA ~14,3% поддерживают рубль через carry и дорогое фондирование валютных позиций; налоговая неделя (ЕНП 28-го) даёт локальное укрепление в конце месяца; при более слабом импорте / сильном экспорте net-поток уходит к балансу (верх диапазона: −590 … +120 млрд ₽).",
+    "by_currency": {
+      "usd": {
+        "bias": "fx_up",
+        "range_pct": [
+          1,
+          4
+        ]
+      },
+      "cny": {
+        "bias": "fx_up",
+        "range_pct": [
+          1,
+          3.5
+        ]
+      }
+    }
+  },
+  "model": {
+    "net_base_bn": -590,
+    "net_low_bn": -1390,
+    "net_high_bn": 150,
+    "suggested_bias": "fx_up",
+    "imbalance_ratio": 0.109,
+    "agrees_with_verdict": true,
+    "counted_factors": 9,
+    "nominal_only_factors": 1,
+    "notes": [
+      "Более 30% эффективного потока держится на неверифицированных факторах — уверенность занижена не зря.",
+      "1 фактор(ов) помечены как «номинальные» (real_flow:false) и не учтены в net."
+    ]
+  }
+}

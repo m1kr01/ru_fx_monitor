@@ -1,0 +1,53 @@
+# RU-FX Monitor — ежедневный детерминированный рефреш (курсы/ставка/нефть/OI).
+# БЕЗ секретов и БЕЗ LLM: только публичные API (ЦБ РФ, MOEX ISS, Yahoo Finance).
+#
+# ── ВЫКЛЮЧЕН ПО УМОЛЧАНИЮ ──────────────────────────────────────────────────
+# Сейчас запускается только вручную (workflow_dispatch). Чтобы включить
+# автоматический ежедневный прогон — РАСКОММЕНТИРУЙ блок `schedule:` ниже
+# и запушь в ветку по умолчанию. GitHub начнёт гонять cron сам.
+#
+# Также один раз включи право коммита воркфлоу:
+#   Settings → Actions → General → Workflow permissions → «Read and write permissions».
+# ───────────────────────────────────────────────────────────────────────────
+
+name: daily-fetch
+
+on:
+  workflow_dispatch: {}
+  # schedule:
+  #   - cron: '15 6 * * *'   # каждый день в 06:15 UTC (~09:15 МСК). Раскомментируй, чтобы включить.
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Fetch public data + render
+        run: npm run daily
+
+      - name: Commit refreshed data
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json docs/data/ || true
+          if git diff --cached --quiet; then
+            echo "Нет изменений — коммит не нужен."
+          else
+            git commit -m "daily: обновление курсов/ставки/нефти/OI ($(date -u +%Y-%m-%d))"
+            git push
+          fi

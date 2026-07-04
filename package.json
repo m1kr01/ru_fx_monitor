@@ -1,0 +1,27 @@
+{
+  "name": "ru-fx-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RU-FX Flow Monitor — factor-ledger analysis of USD/RUB and CNY/RUB for a portfolio manager. Deterministic data pipeline (no LLM) + Claude Code research slash-commands + static GitHub Pages dashboard.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "daily": "tsx pipeline/run.ts daily",
+    "build": "tsx pipeline/run.ts build",
+    "fetch": "tsx pipeline/run.ts fetch",
+    "render": "tsx pipeline/run.ts render",
+    "seasonality": "tsx pipeline/run.ts seasonality",
+    "serve": "node pipeline/serve.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
