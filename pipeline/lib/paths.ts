@@ -19,6 +19,7 @@ export const SEASONALITY_JSON = resolve(DATA_DIR, 'seasonality.json');
 export const TRACK_RECORD_JSON = resolve(DATA_DIR, 'track_record.json');
 export const CONFIG_JSON = resolve(DATA_DIR, 'config.json');
 export const SUMMARY_JSON = resolve(DATA_DIR, 'summary.json');
+export const OIL_CACHE_JSON = resolve(DATA_DIR, 'oil_cache.json');
 
 export const factorsPath = (month: string) => resolve(FACTORS_DIR, `${month}.json`);
 export const notePath = (month: string) => resolve(NOTES_DIR, `${month}.html`);

@@ -68,8 +68,11 @@ npm run serve        # http://localhost:8080 — локальный дашбор
 3. **Включи Pages:** Settings → Pages → Source: **Deploy from a branch** → Branch **main**, папка **`/docs`** → Save.
    Через ~1 минуту сайт будет на `https://<user>.github.io/ru-fx-monitor/`.
 4. **(Опционально) Включи ежедневную автоматику:** в [`.github/workflows/daily.yml`](.github/workflows/daily.yml)
-   раскомментируй блок `schedule:` и запушь. Плюс Settings → Actions → General → Workflow permissions →
-   **Read and write permissions** (чтобы cron мог коммитить `data/latest.json`). Секреты не нужны.
+   раскомментируй блок `schedule:` (по умолчанию `0 13 * * *` — 13:00 UTC / ~16:00 МСК, к этому времени ЦБ уже
+   опубликовал курс следующего дня) и запушь.
+   > ⚠️ **Обязательно:** Settings → Actions → General → **Workflow permissions** → включи **Read and write permissions**.
+   > Без этого cron не сможет закоммитить обновлённые `data/latest.json` / `data/oil_cache.json` обратно в репозиторий.
+   Секреты (API-ключи) при этом НЕ нужны — только публичные API.
 
 ## Структура
 

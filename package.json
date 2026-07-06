@@ -14,7 +14,8 @@
     "render": "tsx pipeline/run.ts render",
     "seasonality": "tsx pipeline/run.ts seasonality",
     "serve": "node pipeline/serve.mjs",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test pipeline/model/seasonality.test.ts pipeline/fetch/oil.test.ts"
   },
   "dependencies": {
     "fast-xml-parser": "^4.5.1"

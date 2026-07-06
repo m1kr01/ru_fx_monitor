@@ -5,9 +5,9 @@
  */
 import { fetchDailyRates, fetchKeyRate, fetchRuonia } from './cbr.ts';
 import { fetchCnyRubTom, fetchFutures } from './moex.ts';
-import { fetchBrent, computeUralsProxy } from './oil.ts';
-import { readJSONor } from '../lib/io.ts';
-import { CONFIG_JSON } from '../lib/paths.ts';
+import { fetchBrentLive, buildOilResult, computeUralsProxy, type OilCache, type OilResult } from './oil.ts';
+import { readJSONor, writeJSON } from '../lib/io.ts';
+import { CONFIG_JSON, OIL_CACHE_JSON } from '../lib/paths.ts';
 import { nowISO, log } from '../lib/util.ts';
 
 interface Config {
@@ -26,18 +26,39 @@ function pick<T>(r: PromiseSettledResult<T>, fallback: T, errors: string[], labe
   return fallback;
 }
 
+/** Brent via fallback chain; on total failure, last-good cache. Never throws. */
+async function resolveOil(): Promise<OilResult> {
+  const cached = readJSONor<OilCache | null>(OIL_CACHE_JSON, null);
+  const live = await fetchBrentLive();
+  const result = buildOilResult(live, cached, Date.now());
+  if (!result.from_cache && result.value != null) {
+    const toCache: OilCache = {
+      value: result.value,
+      date: result.date,
+      source: result.source,
+      oil_as_of: result.oil_as_of,
+    };
+    try {
+      writeJSON(OIL_CACHE_JSON, toCache);
+    } catch {
+      /* cache write is best-effort */
+    }
+  }
+  return result;
+}
+
 export async function fetchLatest(): Promise<Record<string, unknown>> {
   const cfg = { ...DEFAULT_CONFIG, ...readJSONor<Partial<Config>>(CONFIG_JSON, {}) };
   const errors: string[] = [];
 
-  const [rates, key, ruonia, cnyMoex, si, cr, brent] = await Promise.allSettled([
+  const [rates, key, ruonia, cnyMoex, si, cr, oil] = await Promise.allSettled([
     fetchDailyRates(),
     fetchKeyRate(),
     fetchRuonia(),
     fetchCnyRubTom(),
     fetchFutures('Si'),
     fetchFutures('CR'),
-    fetchBrent(),
+    resolveOil(),
   ]);
 
   const r = pick(rates, {} as Record<string, any>, errors, 'cbr.daily');
@@ -46,9 +67,11 @@ export async function fetchLatest(): Promise<Record<string, unknown>> {
   const cnyM = pick(cnyMoex, null, errors, 'moex.cny');
   const siF = pick(si, null, errors, 'moex.si');
   const crF = pick(cr, null, errors, 'moex.cr');
-  const brentQ = pick(brent, null, errors, 'oil.brent');
+  const brentQ = pick(oil, buildOilResult(null, null, Date.now()), errors, 'oil');
 
-  const brentVal = brentQ?.value ?? null;
+  const brentVal = brentQ.value;
+  if (brentQ.value == null) errors.push('oil: все источники недоступны и кеша нет');
+  else if (brentQ.from_cache) errors.push(`oil: источники недоступны, использован кеш (данные на ${brentQ.oil_as_of})`);
 
   const latest = {
     generated_at: nowISO(),

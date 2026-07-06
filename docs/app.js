@@ -25,6 +25,11 @@ function fmtDateTime(iso) {
   if (isNaN(d)) return esc(iso);
   return d.toLocaleString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
+function fmtDay(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return isNaN(d) ? esc(String(iso).slice(0, 10)) : d.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric' });
+}
 
 const BIAS = {
   fx_up: { cls: 'fx_up', label: 'Валюта вверх · рубль слабее' },
@@ -70,7 +75,15 @@ function renderStatus(latest) {
   parts.push(tile('EUR / RUB', n(r.eur_rub?.value, 2), 'ЦБ', 'OTC'));
   parts.push(tile('Ключевая ставка', latest.key_rate ? n(latest.key_rate.value, 2) + '%' : '—', latest.key_rate ? 'ЦБ РФ' : 'нет данных'));
   parts.push(tile('RUONIA', latest.money_market?.ruonia ? n(latest.money_market.ruonia.value, 2) + '%' : '—', 'overnight ₽'));
-  parts.push(tile('Brent', o.brent?.value != null ? '$' + n(o.brent.value, 2) : '—', o.brent?.source ? 'BZ=F' : 'нет данных'));
+  const bt = o.brent;
+  const brentSub = !bt || bt.value == null
+    ? 'нет данных'
+    : bt.stale
+      ? `<span style="color:var(--warn)">⚠ данные на ${fmtDay(bt.oil_as_of || bt.date)}</span>`
+      : bt.from_cache
+        ? `<span style="color:var(--warn)">из кеша · ${fmtDay(bt.oil_as_of || bt.date)}</span>`
+        : bt.source || 'BZ=F';
+  parts.push(tile('Brent', bt?.value != null ? '$' + n(bt.value, 2) : '—', brentSub, bt?.stale ? 'устар.' : null));
   parts.push(tile('Urals (прокси)', o.urals_proxy?.value != null ? '$' + n(o.urals_proxy.value, 2) : '—', `Brent − $${n(o.urals_proxy?.discount_usd, 0)} · оценка`, '≈'));
   box.innerHTML = parts.join('');
 }
@@ -184,6 +197,7 @@ function renderCalendar(cal, month) {
 /* ---------- 5. seasonality heatmap ---------- */
 let SEASO = null;
 let SEASO_CUR = 'usd';
+let SEASO_MONTH_IDX = new Date().getUTCMonth();
 function heatColor(v) {
   if (v == null) return { bg: 'transparent', fg: 'var(--muted)' };
   const mag = Math.min(Math.abs(v) / 8, 1);
@@ -191,10 +205,29 @@ function heatColor(v) {
   const bg = v > 0 ? `rgba(162,58,60,${a.toFixed(2)})` : `rgba(30,122,82,${a.toFixed(2)})`;
   return { bg, fg: mag > 0.62 ? '#fff' : 'var(--ink)' };
 }
+// Live caption derived from the matrix — the worded seasonality claim can never
+// drift from the data because it is computed from it on every render.
+function seasoCaption(m) {
+  const cap = $('#seaso-caption');
+  if (!cap) return;
+  const idx = SEASO_MONTH_IDX;
+  const years = m.years.filter((y) => m.returns[String(y)]?.[idx] != null);
+  const vals = years.map((y) => m.returns[String(y)][idx]);
+  if (!vals.length) { cap.innerHTML = ''; cap.className = 'seaso-caption'; return; }
+  const up = vals.filter((v) => v > 0).length;
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const reds = years.filter((y) => m.returns[String(y)][idx] < 0);
+  const mon = RU_MONTHS[idx];
+  const Mon = mon.charAt(0).toUpperCase() + mon.slice(1);
+  const dir = avg > 0 ? 'рост валюты (ослабление рубля)' : 'укрепление рубля';
+  const redTxt = reds.length ? ` Красные годы: ${reds.join(', ')}.` : ' Красных лет не было.';
+  cap.className = 'seaso-caption ' + (avg > 0 ? 'neg' : 'pos');
+  cap.innerHTML = `<b>${Mon}</b> · ${SEASO_CUR.toUpperCase()}/RUB: ${dir} в <b>${up} из ${vals.length}</b> лет (${years[0]}–${years[years.length - 1]}), средн. <b>${avg > 0 ? '+' : ''}${n(avg, 1)}%</b>.${redTxt} Close-to-close по истории ЦБ.`;
+}
 function renderSeasonality() {
   const box = $('#heatmap');
   const m = SEASO?.[SEASO_CUR];
-  if (!m?.years?.length) { box.innerHTML = '<div class="muted">нет data/seasonality.json — запусти npm run seasonality</div>'; return; }
+  if (!m?.years?.length) { box.innerHTML = '<div class="muted">нет data/seasonality.json — запусти npm run seasonality</div>'; const cap = $('#seaso-caption'); if (cap) cap.innerHTML = ''; return; }
   let h = '<table><thead><tr><th></th>' + RU_MON3.map((x) => `<th>${x}</th>`).join('') + '</tr></thead><tbody>';
   for (const y of m.years) {
     const row = m.returns[String(y)] || [];
@@ -213,6 +246,7 @@ function renderSeasonality() {
     `<td class="cell"><span class="muted">${v == null ? '' : Math.round(v * 100)}</span></td>`).join('') + '</tr>';
   h += '</tbody></table>';
   box.innerHTML = h;
+  seasoCaption(m);
 }
 
 /* ---------- 6. track record ---------- */
@@ -286,6 +320,7 @@ function renderFooter(index, summary) {
 (async function main() {
   const index = (await loadJSON('data/index.json')) || {};
   const month = index.current_month;
+  if (month) SEASO_MONTH_IDX = parseInt(month.split('-')[1], 10) - 1;
   const [latest, summary, factors, calendar, seasonality, track] = await Promise.all([
     loadJSON('data/latest.json'),
     loadJSON('data/summary.json'),
