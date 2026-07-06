@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "updated_at": "2026-07-06",
+  "note": "Reported-датасет: операции Минфина по бюджетному правилу, по месяцам. Поле action — знак операций, доминировавших в календарном месяце (buy = покупки валюты/золота, sell = продажи, pause = операции приостановлены). rub_bn_per_day указан только там, где число привязано к конкретному тексту источника; иначе null. Записи 2025-07..2025-12 восстановлены по обзорным публикациям (сплошные продажи с июля-2025), помесячные релизы за этот период не собраны — см. data_gaps месяца.",
+  "months": [
+    { "month": "2025-06", "action": "buy", "rub_bn_per_day": 2.3, "source_url": "https://www.sberometer.ru/rvn/211482/minfin-nazval-srok-vozobnovleniya-operaciy-s-valyutoy-po-byudzhetnomu", "published_at": null },
+    { "month": "2025-07", "action": "sell", "rub_bn_per_day": null, "source_url": "https://finance.mail.ru/article/minfin-priostanovil-valyutnyie-operatsii-v-ramkah-byudzhetnogo-pravila-chto-eto-znachit-dlya-rublya-69203309/", "published_at": null },
+    { "month": "2025-08", "action": "sell", "rub_bn_per_day": null, "source_url": "https://finance.mail.ru/article/minfin-priostanovil-valyutnyie-operatsii-v-ramkah-byudzhetnogo-pravila-chto-eto-znachit-dlya-rublya-69203309/", "published_at": null },
+    { "month": "2025-09", "action": "sell", "rub_bn_per_day": null, "source_url": "https://finance.mail.ru/article/minfin-priostanovil-valyutnyie-operatsii-v-ramkah-byudzhetnogo-pravila-chto-eto-znachit-dlya-rublya-69203309/", "published_at": null },
+    { "month": "2025-10", "action": "sell", "rub_bn_per_day": null, "source_url": "https://finance.mail.ru/article/minfin-priostanovil-valyutnyie-operatsii-v-ramkah-byudzhetnogo-pravila-chto-eto-znachit-dlya-rublya-69203309/", "published_at": null },
+    { "month": "2025-11", "action": "sell", "rub_bn_per_day": null, "source_url": "https://finance.mail.ru/article/minfin-priostanovil-valyutnyie-operatsii-v-ramkah-byudzhetnogo-pravila-chto-eto-znachit-dlya-rublya-69203309/", "published_at": null },
+    { "month": "2025-12", "action": "sell", "rub_bn_per_day": null, "source_url": "https://www.rbc.ru/finances/26/12/2025/694e33f79a7947b12cd4e583", "published_at": "2025-12-26" },
+    { "month": "2026-01", "action": "sell", "rub_bn_per_day": 12.8, "source_url": "https://finance.mail.ru/article/minfin-priostanovil-valyutnyie-operatsii-v-ramkah-byudzhetnogo-pravila-chto-eto-znachit-dlya-rublya-69203309/", "published_at": null },
+    { "month": "2026-02", "action": "sell", "rub_bn_per_day": 11.9, "source_url": "https://finance.mail.ru/article/minfin-priostanovil-valyutnyie-operatsii-v-ramkah-byudzhetnogo-pravila-chto-eto-znachit-dlya-rublya-69203309/", "published_at": null },
+    { "month": "2026-03", "action": "sell", "rub_bn_per_day": null, "source_url": "https://neftegaz.ru/news/gosreg/920123-minfin-rf-priostanavlivaet-operatsii-s-inostrannoy-valyutoy-i-zolotom-na-vnutrennem-rynke-v-ramkakh-/", "published_at": "2026-03-30" },
+    { "month": "2026-04", "action": "pause", "rub_bn_per_day": null, "source_url": "https://www.kommersant.ru/doc/8608383", "published_at": null },
+    { "month": "2026-05", "action": "buy", "rub_bn_per_day": 5.8, "source_url": "https://www.interfax.ru/business/1087946", "published_at": "2026-05-07" },
+    { "month": "2026-06", "action": "buy", "rub_bn_per_day": 9.9, "source_url": "https://minfin.gov.ru/ru/press-center/?id_4=40101-o_neftegazovykh_dokhodakh_i_provedenii_operatsii_po_pokupkeprodazhe_inostrannoi_valyuty_i_zolota_na_vnutrennem_valyutnom_rynke", "published_at": "2026-07-03" },
+    { "month": "2026-07", "action": "buy", "rub_bn_per_day": 5.4, "source_url": "https://minfin.gov.ru/ru/press-center/?id_4=40101-o_neftegazovykh_dokhodakh_i_provedenii_operatsii_po_pokupkeprodazhe_inostrannoi_valyuty_i_zolota_na_vnutrennem_valyutnom_rynke", "published_at": "2026-07-03" }
+  ]
+}

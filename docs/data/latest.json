@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-06T10:10:29.777Z",
+  "generated_at": "2026-07-06T12:28:46.790Z",
   "rates": {
     "usd_rub": {
       "value": 77.2264,
@@ -20,9 +20,9 @@
       "source": "CBR"
     },
     "cny_rub_moex": {
-      "value": 11.431,
+      "value": 11.4585,
       "board": "CNYRUB_TOM",
-      "updated": "2026-07-06 13:10:28",
+      "updated": "2026-07-06 15:28:43",
       "source": "MOEX"
     }
   },
@@ -33,22 +33,22 @@
   },
   "money_market": {
     "ruonia": {
-      "value": 14.26,
-      "date": "2026-07-02",
+      "value": 14.34,
+      "date": "2026-07-03",
       "source": "CBR"
     }
   },
   "oil": {
     "brent": {
-      "value": 71.69,
+      "value": 71.91,
       "date": "2026-07-06",
       "source": "Yahoo Finance (BZ=F)",
-      "oil_as_of": "2026-07-06T10:00:13.000Z",
+      "oil_as_of": "2026-07-06T12:18:40.000Z",
       "from_cache": false,
       "stale": false
     },
     "urals_proxy": {
-      "value": 59.69,
+      "value": 59.91,
       "discount_usd": 12,
       "based_on": "Brent (BZ=F/FRED) − дисконт",
       "estimate": true,
@@ -59,21 +59,21 @@
     "si": {
       "ticker": "Si",
       "front_secid": "SiU6",
-      "last": 78938,
-      "volume": 609505,
-      "open_interest_front": 12105494,
-      "open_interest_total": 12549110,
-      "updated": "2026-07-06 13:10:27",
+      "last": 79317,
+      "volume": 1085296,
+      "open_interest_front": 11869680,
+      "open_interest_total": 12312116,
+      "updated": "2026-07-06 15:28:45",
       "source": "MOEX"
     },
     "cr": {
       "ticker": "CR",
       "front_secid": "CRU6",
-      "last": 11.661,
-      "volume": 5892185,
-      "open_interest_front": 47038192,
-      "open_interest_total": 49346612,
-      "updated": "2026-07-06 13:10:27",
+      "last": 11.689,
+      "volume": 9003742,
+      "open_interest_front": 46657242,
+      "open_interest_total": 48967746,
+      "updated": "2026-07-06 15:28:45",
       "source": "MOEX"
     }
   },

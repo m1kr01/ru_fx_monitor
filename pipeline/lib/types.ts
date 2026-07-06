@@ -1,4 +1,6 @@
 // ---- Shared data contracts (mirror CLAUDE.md "СХЕМЫ ДАННЫХ") ----
+// Data-only mode: every ledger number carries a `basis` — reported | derived | estimated.
+// The verdict is MECHANICAL (computed by code from the ledger + history), never authored.
 
 export interface Range {
   low: number;
@@ -21,6 +23,8 @@ export type Category =
   | 'carry'
   | 'one_off';
 
+export type Basis = 'reported' | 'derived' | 'estimated';
+
 export interface Source {
   url: string;
   what: string;
@@ -31,6 +35,14 @@ export interface FxRelevance {
   note: string;
 }
 
+export interface DerivedInput {
+  name: string;
+  value: number | string;
+  unit: string;
+  source_url: string;
+  as_of: string; // YYYY-MM-DD the input value is as-of
+}
+
 export interface Factor {
   id: string;
   side: Side;
@@ -39,75 +51,81 @@ export interface Factor {
   amount_rub_bn: Range;
   timing: string;
   fx_relevance: FxRelevance;
-  confidence: number;
+  /** One-sentence mechanics: how this flow hits the FX market. */
+  mechanics: string;
+  basis: Basis;
+  // --- reported (required when basis=reported) ---
+  source_url?: string; // DIRECT primary source, not an aggregator
+  published_at?: string; // YYYY-MM-DD publication date of the source
+  summary?: string; // what exactly the source states, paraphrased
+  // --- derived (required when basis=derived) ---
+  formula?: string; // human-readable formula
+  inputs?: DerivedInput[];
+  // --- estimated (required when basis=estimated) ---
+  method?: string; // e.g. "медиана июлей 2019–2025 по платёжному балансу ЦБ"
+  /** Supplementary links (aggregators allowed here, unlike source_url). */
   sources: Source[];
   verified: boolean;
 }
 
 export type Bias = 'fx_up' | 'flat' | 'rub_up';
 
-export interface CurrencyVerdict {
-  bias: Bias;
-  range_pct: [number, number];
-}
-
+/** Mechanical verdict — produced by pipeline/model/verdict.ts, never hand-written. */
 export interface Verdict {
+  methodology_version: number;
   bias: Bias;
-  range_pct: [number, number];
-  confidence: number;
-  intramonth: string;
-  switches: string[];
-  thesis: string;
-  antithesis: string;
-  by_currency?: {
-    usd?: CurrencyVerdict;
-    cny?: CurrencyVerdict;
-  };
+  /** Exact rule instantiation, e.g. "net −590 < −270 (мёртвая зона 5% gross) → fx_up". */
+  rule: string;
+  net_bn: number;
+  dead_zone_bn: number;
+  /** Historical 25–75% quantiles of same-month returns, per currency. */
+  range_pct: { usd: [number, number]; cny: [number, number] };
+  /** Sample size behind the quantiles, per currency. */
+  n: { usd: number; cny: number };
+  sample: string; // e.g. "июли 2013–2025, close-to-close ЦБ"
+  /** Share of gross real-flow volume with basis reported+derived. Data quality, NOT probability. */
+  fact_coverage: number;
+  coverage_breakdown: { reported: number; derived: number; estimated: number };
+  top_contributors: Array<{ id: string; name: string; side: Side; base_bn: number }>;
 }
 
 export interface Totals {
   demand_bn: Range;
   supply_bn: Range;
   net_bn: Range;
-  /** Nominal totals INCLUDING non-real-flow / unverified factors (shown grey). */
+  /** Nominal totals INCLUDING non-real-flow factors (shown grey). */
   demand_nominal_bn: Range;
   supply_nominal_bn: Range;
 }
 
-/** Deterministic cross-check the model computes from the ledger, independent of the LLM verdict. */
-export interface ModelCrossCheck {
-  net_base_bn: number;
-  net_low_bn: number;
-  net_high_bn: number;
-  /** Sign of net flow mapped to a mechanical bias suggestion. */
-  suggested_bias: Bias;
-  /** |net| as share of gross two-sided flow — a crude "conviction" proxy 0..1. */
-  imbalance_ratio: number;
-  agrees_with_verdict: boolean;
-  counted_factors: number;
-  nominal_only_factors: number;
-  notes: string[];
+export interface DataGap {
+  what: string; // what is unknown
+  why: string; // why (source not published yet / paywalled / no machine-readable data)
 }
 
 export interface FactorsFile {
   month: string;
   generated_at: string;
+  methodology_version: number;
   currencies: string[];
   factors: Factor[];
-  totals: Totals;
-  verdict: Verdict;
-  model?: ModelCrossCheck;
+  /** Known unknowns of the month — filled by the research layer. */
+  data_gaps: DataGap[];
+  totals: Totals; // recomputed by build
+  verdict: Verdict; // recomputed by build (mechanical)
 }
 
 export interface TrackRecordEntry {
   month: string;
-  forecast_range_pct: [number, number];
+  methodology_version: number;
+  forecast_range_pct: [number, number]; // headline (USD) signed-magnitude range
+  forecast_range_pct_cny?: [number, number];
   bias: Bias;
   actual_pct_usd: number | null;
   actual_pct_cny: number | null;
   hit: boolean | null;
   error_pp: number | null;
-  revision_notes: string;
+  revision_notes: string; // facts about data revisions only — no judgements
 }
 
 export interface TrackRecordStats {

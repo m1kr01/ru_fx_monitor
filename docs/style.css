@@ -106,16 +106,24 @@ section { margin-top: 34px; }
 .chip.rub_up { color: var(--pos); background: var(--pos-bg); border-color: rgba(30,122,82,.25); }
 .chip.flat { color: var(--warn); background: var(--warn-bg); border-color: rgba(154,100,16,.25); }
 
-.verdict .range { font-family: var(--mono); font-size: 34px; font-weight: 600; letter-spacing: -0.02em; margin: 14px 0 2px; }
-.verdict .range small { font-size: 15px; color: var(--muted); font-weight: 400; }
+.verdict .range { font-family: var(--mono); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin: 12px 0 0; }
+.verdict .range small { font-size: 14px; color: var(--muted); font-weight: 400; }
 .labelrow { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
 .labelrow .l { color: var(--muted); }
 .labelrow .r { text-align: right; }
-.thesis { font-size: 13.5px; margin: 6px 0; }
-.thesis b { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
-.switches { list-style: none; padding: 0; margin: 8px 0 0; }
-.switches li { font-size: 12.5px; padding: 4px 0 4px 16px; position: relative; color: var(--ink); }
-.switches li::before { content: '△'; position: absolute; left: 0; color: var(--warn); font-size: 10px; top: 5px; }
+.verdict details { border-top: 1px solid var(--line); padding: 8px 0; font-size: 13px; }
+.verdict details summary { cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.verdict details .formula { font-family: var(--mono); font-size: 11.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 8px 0; overflow-x: auto; }
+.top-contrib { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+.top-contrib td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.top-contrib td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.top-contrib tr:last-child td { border-bottom: none; }
+
+/* basis badges */
+.b { font-family: var(--mono); font-size: 9px; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap; vertical-align: 1px; }
+.b-reported { color: var(--pos); background: var(--pos-bg); border-color: rgba(30,122,82,.3); }
+.b-derived { color: var(--accent); background: var(--accent-bg); border-color: rgba(14,90,106,.3); }
+.b-estimated { color: var(--warn); background: var(--warn-bg); border-color: rgba(154,100,16,.3); }
 
 /* meter */
 .meter { height: 6px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 6px; }
@@ -144,6 +152,14 @@ tr.greyed .bar { opacity: 0.35; }
 .flag { font-family: var(--mono); font-size: 9px; letter-spacing: 0.04em; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .flag.warn { color: var(--warn); border-color: rgba(154,100,16,.35); background: var(--warn-bg); }
 .flag.nominal { color: var(--muted); }
+tr.f-row { cursor: pointer; }
+tr.f-row:hover td { background: var(--bg); }
+tr.f-expand td { background: var(--bg); font-size: 12px; padding: 10px 12px; }
+tr.f-expand .x-block { margin: 4px 0; }
+tr.f-expand .x-k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; }
+.cov-summary { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); font-size: 12px; display: flex; gap: 18px; flex-wrap: wrap; background: var(--paper); }
+.cov-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 8px; border: 1px solid var(--line); }
+.cov-bar i { display: block; height: 100%; }
 .ledger-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--ink); font-family: var(--mono); }
 .ledger-total .v { font-size: 18px; font-weight: 600; }
 .net-banner { margin-top: 16px; padding: 14px 18px; border-radius: var(--radius); font-family: var(--mono); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -178,8 +194,8 @@ tr.greyed .bar { opacity: 0.35; }
 .heatmap td.cell { text-align: center; padding: 0; }
 .heatmap td.cell span { display: block; padding: 5px 2px; border-radius: 3px; color: var(--ink); }
 .heatmap tr.summary td { border-top: 1px solid var(--line); padding-top: 6px; font-weight: 600; }
-.heatmap .arrow.up { color: var(--neg); }
-.heatmap .arrow.down { color: var(--pos); }
+.heatmap .arrow.up { color: var(--pos); }   /* валюта выросла — зелёный (как ячейки) */
+.heatmap .arrow.down { color: var(--neg); } /* рубль укрепился — красный */
 .legend { display: flex; gap: 16px; align-items: center; font-size: 11.5px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
 .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
 .seaso-caption { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--accent-bg); border-radius: 0 6px 6px 0; font-size: 13px; }
@@ -188,15 +204,32 @@ tr.greyed .bar { opacity: 0.35; }
 .seaso-caption.pos { border-left-color: var(--pos); background: var(--pos-bg); }
 
 /* ---- track record ---- */
-.track-head { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.track-head { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.track-big { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-align: center; }
+.track-big .v { font-family: var(--mono); font-size: 27px; font-weight: 600; }
+.track-big .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 .track-list { display: flex; flex-direction: column; gap: 2px; }
-.track-row { display: grid; grid-template-columns: 92px 1fr 70px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.track-row { display: grid; grid-template-columns: 86px 1fr 210px 44px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 .track-row .m { font-family: var(--mono); font-size: 12px; }
+.track-row .cap { font-family: var(--mono); font-size: 11px; text-align: right; white-space: nowrap; }
+.track-row .cap .st-ok { color: var(--pos); }
+.track-row .cap .st-dir { color: var(--warn); }
+.track-row .cap .st-miss { color: var(--neg); }
+.track-row .note-a { font-size: 11px; text-align: right; }
 .track-chart { position: relative; height: 22px; }
-.hit-badge { font-family: var(--mono); font-size: 11px; text-align: right; }
-.hit-badge.y { color: var(--pos); }
-.hit-badge.n { color: var(--neg); }
-.hit-badge.pending { color: var(--muted); }
+.legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.smalln { margin-bottom: 12px; padding: 8px 12px; border: 1px dashed rgba(154,100,16,.4); background: var(--warn-bg); color: var(--warn); border-radius: 8px; font-family: var(--mono); font-size: 12px; }
+.tag-v0 { font-family: var(--mono); font-size: 9px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+
+/* ---- historical base ---- */
+.hist-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0 14px; }
+.hist-table th { position: sticky; top: 0; background: var(--paper); text-align: right; font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 6px; border-bottom: 1px solid var(--line); }
+.hist-table th:first-child { text-align: left; }
+.hist-table td { padding: 7px 6px; border-bottom: 1px solid var(--line); }
+.hist-table td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.hist-table tr:last-child td { border-bottom: none; }
+.hist-h { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 2px; }
+.lown { font-family: var(--mono); font-size: 9px; color: var(--warn); border: 1px solid rgba(154,100,16,.35); background: var(--warn-bg); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
 
 /* ---- notes archive ---- */
 .notes-list { display: flex; flex-wrap: wrap; gap: 10px; }

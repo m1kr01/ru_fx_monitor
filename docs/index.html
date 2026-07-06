@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>RU-FX Flow Monitor — USD/RUB · CNY/RUB</title>
-  <meta name="description" content="Факторный леджер потоков валюты в РФ, направленный вердикт по USD/RUB и CNY/RUB на месяц вперёд, трек-рекорд. Исследовательский инструмент, не инвестрекомендация." />
+  <meta name="description" content="Факторный леджер потоков валюты в РФ. Три типа контента: факт (первоисточник), расчёт (формула), оценка (метод). Механический вердикт по документированным правилам. Не инвестрекомендация." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E5A6A'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3E%E2%82%BD%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,9 +16,9 @@
 
     <header class="topbar">
       <div class="brand">
-        <p class="eyebrow">RU-FX Flow Monitor · факторный леджер потоков</p>
-        <h1>USD/RUB · CNY/RUB — вердикт месяца</h1>
-        <p class="muted" style="font-size:13px;margin:4px 0 0">Спрос и предложение валюты в РФ, сведённые в млрд ₽. Направленный прогноз с диапазоном и уверенностью.</p>
+        <p class="eyebrow">RU-FX Flow Monitor · факторный леджер потоков · режим «только данные»</p>
+        <h1>USD/RUB · CNY/RUB — потоки и механический вердикт</h1>
+        <p class="muted" style="font-size:13px;margin:4px 0 0">Три типа контента: <span class="b b-reported">ФАКТ</span> первоисточник с датой · <span class="b b-derived">РАСЧЁТ</span> формула из фактов · <span class="b b-estimated">ОЦЕНКА</span> описанный метод. Правила — в <a href="methodology.html">методологии v<span id="mv">1</span></a>.</p>
       </div>
       <div class="updated">
         <span class="pill" id="month-pill">— </span>
@@ -28,17 +28,17 @@
 
     <!-- 1. Шапка-статус -->
     <section id="status">
-      <p class="eyebrow">Статус рынка · детерминированные данные</p>
+      <p class="eyebrow">Статус рынка · детерминированные данные (API ЦБ / MOEX / Yahoo-FRED)</p>
       <h2>Курсы, ставка, нефть</h2>
-      <p class="section-sub">USD/EUR — внебиржевой рынок (офиц. курс ЦБ по OTC с июня-2024); биржевая ликвидность — в CNY/RUB.</p>
+      <p class="section-sub">USD/EUR — внебиржевой рынок с июня-2024 (официальный курс ЦБ по OTC-отчётности); биржевая пара — CNY/RUB.</p>
       <div class="tiles" id="status-tiles"><div class="loading">загрузка курсов…</div></div>
     </section>
 
-    <!-- 2. Вердикт месяца -->
+    <!-- 2. Вердикт (механический) -->
     <section id="verdict">
-      <p class="eyebrow">Вердикт на месяц вперёд</p>
+      <p class="eyebrow">Вердикт по документированному правилу · не мнение</p>
       <h2 id="verdict-title">Вердикт месяца</h2>
-      <p class="section-sub">Направление, диапазон движения, уверенность и внутримесячный паттерн. Свод факторного леджера.</p>
+      <p class="section-sub">bias — по знаку net с мёртвой зоной; диапазон — исторические квантили q25–q75 того же календарного месяца (с n); покрытие фактами — доля потока с basis ФАКТ+РАСЧЁТ.</p>
       <div class="card verdict" id="verdict-card"><div class="loading" style="padding:20px">загрузка вердикта…</div></div>
     </section>
 
@@ -46,17 +46,18 @@
     <section id="ledger">
       <p class="eyebrow">Факторный леджер · млрд ₽-эквивалента</p>
       <h2>Потоки: спрос против предложения</h2>
-      <p class="section-sub">Серым — факторы без реального FX-потока (напр. замещающие облигации платят в ₽) или не верифицированные. В net учтены только реальные потоки.</p>
+      <p class="section-sub">Каждая строка кликается: механика потока, происхождение числа (формула/источник/метод) и разброс. Серым — номинальные события без реального FX-потока. Ссылка ¶ — раздел методологии категории.</p>
       <div class="card"><div class="ledger-grid" id="ledger-grid"><div class="loading">загрузка леджера…</div></div>
+        <div id="coverage-summary"></div>
         <div id="net-banner"></div>
       </div>
     </section>
 
     <!-- 4. Календарь событий -->
     <section id="calendar">
-      <p class="eyebrow">Календарь месяца</p>
-      <h2>События-драйверы</h2>
-      <p class="section-sub">Погашения ≥ порога (с ISIN и ссылками), налоговая неделя, заседание ЦБ, публикация Минфина, ОПЕК+.</p>
+      <p class="eyebrow">Календарь месяца · фактические даты</p>
+      <h2>Даты и события</h2>
+      <p class="section-sub">Погашения ≥ порога, налоговый срок (ЕНП 28-е), заседание ЦБ, публикации Минфина/ЦБ, ОПЕК+ — с источниками.</p>
       <div class="card"><div class="timeline" id="timeline"><div class="loading">загрузка календаря…</div></div></div>
     </section>
 
@@ -64,9 +65,9 @@
     <section id="seasonality">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
         <div>
-          <p class="eyebrow">Сезонность · доходность месяц-к-месяцу с 2013</p>
-          <h2>Исторический паттерн по месяцам</h2>
-          <p class="section-sub">Реальные данные ЦБ. Красный = валюта росла (рубль слабел), зелёный = рубль укреплялся.</p>
+          <p class="eyebrow">Сезонность · close-to-close с 2013 · historical</p>
+          <h2>Доходность месяц-к-месяцу по годам</h2>
+          <p class="section-sub">История ЦБ, считается кодом. Зелёный — валюта выросла (курс вверх), красный — рубль укрепился.</p>
         </div>
         <div class="toggle" id="seaso-toggle">
           <button data-cur="usd" class="active">USD/RUB</button>
@@ -75,43 +76,69 @@
       </div>
       <div class="card"><div class="heatmap" id="heatmap"><div class="loading">загрузка сезонности…</div></div>
         <div class="legend">
-          <span><span class="sw" style="background:var(--pos)"></span>рубль укрепился (курс вниз)</span>
-          <span><span class="sw" style="background:var(--neg)"></span>валюта выросла (рубль слабее)</span>
-          <span>▲/▼ — средний знак месяца · % — доля лет с ростом валюты</span>
+          <span><span class="sw" style="background:var(--pos)"></span>валюта выросла (курс вверх)</span>
+          <span><span class="sw" style="background:var(--neg)"></span>рубль укрепился (курс вниз)</span>
+          <span>▲/▼ — знак среднего · % — доля лет с ростом валюты · n указан в подписи</span>
         </div>
         <div class="seaso-caption" id="seaso-caption"></div>
       </div>
     </section>
 
-    <!-- 6. Трек-рекорд -->
+    <!-- 6. Историческая база -->
+    <section id="histbase">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div>
+          <p class="eyebrow">Историческая база · условие · n · медиана · [q25; q75] · доля + · historical</p>
+          <h2>Статистика условий, посчитанная кодом</h2>
+          <p class="section-sub">Дневная история ЦБ с 2015 и месячная с 2013; reported-датасеты условий: <a href="data/minfin_ops.json">операции Минфина</a>, <a href="data/fx_sale_periods.json">периоды указа о продаже выручки</a>. Формулы — в <a href="methodology.html#histbase">методологии</a>.</p>
+        </div>
+        <div class="toggle" id="hist-toggle">
+          <button data-cur="usd" class="active">USD</button>
+          <button data-cur="cny">CNY</button>
+        </div>
+      </div>
+      <div class="card" id="histbase-card"><div class="loading">загрузка исторической базы…</div></div>
+    </section>
+
+    <!-- 7. Трек-рекорд -->
     <section id="track">
-      <p class="eyebrow">Трек-рекорд · честность как фича</p>
-      <h2>Прогноз против факта</h2>
-      <p class="section-sub">Диапазон прогноза (бар) и фактическое движение (точка) по месяцам. Hit-rate и средняя ошибка.</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div>
+          <p class="eyebrow">Трек-рекорд · прогноз против факта</p>
+          <h2>Попадания и ошибки</h2>
+          <p class="section-sub">Серый бар — прогнозный диапазон; точка — факт: зелёная в диапазоне, жёлтая — направление верно вне диапазона, красная — направление неверно. Правила скоринга — в <a href="methodology.html#track">методологии</a>.</p>
+        </div>
+        <div class="toggle" id="track-toggle">
+          <button data-cur="usd" class="active">USD</button>
+          <button data-cur="cny">CNY</button>
+        </div>
+      </div>
       <div class="card">
+        <div id="track-smalln"></div>
         <div class="track-head" id="track-head"></div>
         <div class="track-list" id="track-list"><div class="loading">загрузка трек-рекорда…</div></div>
+        <div class="legend" id="track-legend"><span><span class="dot" style="background:var(--pos)"></span>в диапазоне</span><span><span class="dot" style="background:var(--warn)"></span>направление верно, вне диапазона</span><span><span class="dot" style="background:var(--neg)"></span>направление неверно</span><span class="mono">v0 = backfill формата</span></div>
       </div>
     </section>
 
-    <!-- 7. Архив нот -->
+    <!-- 8. Архив нот -->
     <section id="notes">
       <p class="eyebrow">Архив</p>
-      <h2>Месячные ноты</h2>
-      <p class="section-sub">Research-ноты по каждому прогону: разбор факторов с источниками, «что изменит мнение», план мониторинга.</p>
+      <h2>Месячные дата-ноты</h2>
+      <p class="section-sub">Генерируются кодом из data/*.json: свод чисел, леджер с basis и источниками, календарь, историческая база, пробелы данных.</p>
       <div class="notes-list" id="notes-list"><div class="loading">…</div></div>
     </section>
 
-    <!-- 8. Плашка -->
+    <!-- 9. Плашка -->
     <div class="disclaimer">
       <b>Исследовательский инструмент / decision support.</b> Не является индивидуальной инвестиционной рекомендацией.
-      Модель потоков — оценка, не гарантия. Данные платёжного баланса выходят с лагом и уточняются задним числом.
-      Курсы/ставка/нефть/OI — из публичных API (ЦБ РФ, MOEX ISS, Yahoo Finance); факторный рисёрч — экспертная интерпретация с указанием источников.
-      Факторы без верификации помечены «⚠ не верифицировано».
+      Контент трёх типов: ФАКТ — первоисточник со ссылкой и датой публикации; РАСЧЁТ — формула с перечисленными входами; ОЦЕНКА — число по описанному методу с расширенным диапазоном.
+      Вердикт — механическое правило (<a href="methodology.html">методология</a>), не мнение. Данные платёжного баланса выходят с лагом и ревизуются.
+      Курсы/ставка/нефть/OI — публичные API (ЦБ РФ, MOEX ISS, Yahoo/FRED).
     </div>
 
     <footer class="foot">
-      <span>RU-FX Flow Monitor · открытые данные · <a href="https://github.com/" id="repo-link">исходники на GitHub</a></span>
+      <span>RU-FX Flow Monitor · открытые данные · <a href="methodology.html">методология</a> · <a href="#" id="repo-link">исходники на GitHub</a></span>
       <span class="mono" id="gen-line"></span>
     </footer>
   </div>

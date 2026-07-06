@@ -1,52 +1,58 @@
 [
   {
     "month": "2026-03",
+    "methodology_version": 0,
     "forecast_range_pct": [3, 6],
     "bias": "fx_up",
     "actual_pct_usd": 5.2,
     "actual_pct_cny": 4.49,
     "hit": true,
     "error_pp": 0,
-    "revision_notes": "Иллюстративный backfill (не реальный прогон). Мартовское ослабление рубля попало в диапазон."
+    "revision_notes": "иллюстративный backfill формата, не реальный прогноз (методология v0)"
   },
   {
     "month": "2026-04",
+    "methodology_version": 0,
     "forecast_range_pct": [2, 5],
     "bias": "rub_up",
     "actual_pct_usd": -7.89,
     "actual_pct_cny": -6.73,
     "hit": false,
     "error_pp": 2.89,
-    "revision_notes": "Иллюстративный backfill. Направление верное (укрепление рубля), но амплитуду недооценили на 2,9 пп."
+    "revision_notes": "иллюстративный backfill формата, не реальный прогноз (методология v0)"
   },
   {
     "month": "2026-05",
+    "methodology_version": 0,
     "forecast_range_pct": [3, 6],
     "bias": "rub_up",
     "actual_pct_usd": -5.15,
     "actual_pct_cny": -4.26,
     "hit": true,
     "error_pp": 0,
-    "revision_notes": "Иллюстративный backfill. Укрепление рубля в диапазоне."
+    "revision_notes": "иллюстративный backfill формата, не реальный прогноз (методология v0)"
   },
   {
     "month": "2026-06",
+    "methodology_version": 0,
     "forecast_range_pct": [2, 5],
     "bias": "fx_up",
     "actual_pct_usd": 9.48,
     "actual_pct_cny": 9.31,
     "hit": false,
     "error_pp": 4.48,
-    "revision_notes": "Иллюстративный backfill. Разворот к ослаблению угадан, но масштаб (+9,5%) сильно недооценён — урок: в развороты закладывать более широкий диапазон."
+    "revision_notes": "иллюстративный backfill формата, не реальный прогноз (методология v0)"
   },
   {
     "month": "2026-07",
-    "forecast_range_pct": [1, 4],
+    "methodology_version": 1,
+    "forecast_range_pct": [0.6, 4.5],
+    "forecast_range_pct_cny": [1.2, 5.3],
     "bias": "fx_up",
     "actual_pct_usd": null,
     "actual_pct_cny": null,
     "hit": null,
     "error_pp": null,
-    "revision_notes": "Открытый прогноз — закрыть после конца месяца командой /close-month."
+    "revision_notes": "открытый механический прогноз v1; закрытие — /close-month после 31.07"
   }
 ]

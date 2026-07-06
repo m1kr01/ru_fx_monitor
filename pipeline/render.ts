@@ -25,7 +25,17 @@ import {
 import { nowISO, log } from './lib/util.ts';
 import { trackStats } from './model/track.ts';
 
-const TOP_LEVEL = ['latest.json', 'calendar.json', 'seasonality.json', 'track_record.json', 'config.json'];
+const TOP_LEVEL = [
+  'latest.json',
+  'calendar.json',
+  'seasonality.json',
+  'track_record.json',
+  'config.json',
+  'hist_base.json',
+  'minfin_ops.json',
+  'fx_sale_periods.json',
+  'lint_rules.json',
+];
 
 export function render(): void {
   // 1) copy top-level data files that exist
@@ -69,7 +79,7 @@ export function render(): void {
     const cur = readJSON<FactorsFile>(factorsPath(current));
     summary.verdict = cur.verdict;
     summary.totals = cur.totals;
-    summary.model = cur.model ?? null;
+    summary.methodology_version = cur.methodology_version;
   }
   writeJSON(resolve(DOCS_DATA_DIR, 'summary.json'), summary);
 

@@ -65,6 +65,8 @@ export function buildEntry(
   actualUsd: number | null,
   actualCny: number | null,
   revisionNotes = '',
+  methodologyVersion = 1,
+  forecastCny?: [number, number],
 ): TrackRecordEntry {
   let hit: boolean | null = null;
   let error_pp: number | null = null;
@@ -75,7 +77,9 @@ export function buildEntry(
   }
   return {
     month,
+    methodology_version: methodologyVersion,
     forecast_range_pct: forecast,
+    forecast_range_pct_cny: forecastCny,
     bias,
     actual_pct_usd: actualUsd,
     actual_pct_cny: actualCny,

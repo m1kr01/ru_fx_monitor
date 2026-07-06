@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-07-06T12:16:01.273Z",
+  "methodology_version": 1,
+  "low_n_threshold": 8,
+  "sources": {
+    "daily": "ЦБ РФ XML_dynamic, дневные официальные курсы с 2015-01-01 (по эффективным датам)",
+    "monthly": "data/seasonality.json (close-to-close, с 2013)",
+    "minfin_ops": "data/minfin_ops.json (reported-датасет пресс-релизов)",
+    "fx_sale": "data/fx_sale_periods.json (reported-датасет периодов действия указа)"
+  },
+  "tax_window": {
+    "definition": "дневные изменения официального курса, отнесённые к эффективным датам 25–29 числа (≈ торговые дни 24–28; ЕНП — 28-е). Остальные дни месяца — контрольная группа. Числа — %, дневное изменение.",
+    "usd": {
+      "window": {
+        "n": 486,
+        "median_pct": 0.02,
+        "q25_pct": -0.35,
+        "q75_pct": 0.46,
+        "pos_share": 0.52,
+        "low_n": false
+      },
+      "rest": {
+        "n": 2348,
+        "median_pct": -0.01,
+        "q25_pct": -0.48,
+        "q75_pct": 0.47,
+        "pos_share": 0.49,
+        "low_n": false
+      }
+    },
+    "cny": {
+      "window": {
+        "n": 486,
+        "median_pct": 0.01,
+        "q25_pct": -0.42,
+        "q75_pct": 0.45,
+        "pos_share": 0.5,
+        "low_n": false
+      },
+      "rest": {
+        "n": 2348,
+        "median_pct": -0.01,
+        "q25_pct": -0.45,
+        "q75_pct": 0.44,
+        "pos_share": 0.49,
+        "low_n": false
+      }
+    }
+  },
+  "minfin_ops": {
+    "definition": "месячная доходность (close-to-close) в месяцы, когда Минфин по бюджетному правилу покупал / продавал валюту / операции приостановлены. Датасет месяцев — data/minfin_ops.json.",
+    "dataset_months": 14,
+    "dataset_note": "Reported-датасет: операции Минфина по бюджетному правилу, по месяцам. Поле action — знак операций, доминировавших в календарном месяце (buy = покупки валюты/золота, sell = продажи, pause = операции приостановлены). rub_bn_per_day указан только там, где число привязано к конкретному тексту источника; иначе null. Записи 2025-07..2025-12 восстановлены по обзорным публикациям (сплошные продажи с июля-2025), помесячные релизы за этот период не собраны — см. data_gaps месяца.",
+    "usd": {
+      "buy": {
+        "n": 3,
+        "median_pct": -0.11,
+        "q25_pct": -2.58,
+        "q75_pct": 5.04,
+        "pos_share": 0.33,
+        "low_n": true
+      },
+      "sell": {
+        "n": 9,
+        "median_pct": 0.02,
+        "q25_pct": -1.98,
+        "q75_pct": 2.28,
+        "pos_share": 0.56,
+        "low_n": false
+      },
+      "pause": {
+        "n": 1,
+        "median_pct": -7.94,
+        "q25_pct": -7.94,
+        "q75_pct": -7.94,
+        "pos_share": 0,
+        "low_n": true
+      }
+    },
+    "cny": {
+      "buy": {
+        "n": 3,
+        "median_pct": 0.37,
+        "q25_pct": -1.97,
+        "q75_pct": 4.99,
+        "pos_share": 0.67,
+        "low_n": true
+      },
+      "sell": {
+        "n": 9,
+        "median_pct": 1.49,
+        "q25_pct": -1.85,
+        "q75_pct": 2.52,
+        "pos_share": 0.67,
+        "low_n": false
+      },
+      "pause": {
+        "n": 1,
+        "median_pct": -6.97,
+        "q25_pct": -6.97,
+        "q75_pct": -6.97,
+        "pos_share": 0,
+        "low_n": true
+      }
+    }
+  },
+  "fx_sale": {
+    "definition": "месячная доходность при действующем / отсутствующем требовании обязательной продажи валютной выручки (месяц считается «в периоде», если ≥15 его дней внутри периода). Периоды — data/fx_sale_periods.json.",
+    "usd": {
+      "active": {
+        "n": 31,
+        "median_pct": -0.11,
+        "q25_pct": -3.63,
+        "q75_pct": 1.86,
+        "pos_share": 0.42,
+        "low_n": false
+      },
+      "inactive": {
+        "n": 130,
+        "median_pct": 0.53,
+        "q25_pct": -2.24,
+        "q75_pct": 4.01,
+        "pos_share": 0.57,
+        "low_n": false
+      }
+    },
+    "cny": {
+      "active": {
+        "n": 31,
+        "median_pct": -0.83,
+        "q25_pct": -2.71,
+        "q75_pct": 1.55,
+        "pos_share": 0.48,
+        "low_n": false
+      },
+      "inactive": {
+        "n": 130,
+        "median_pct": 0.6,
+        "q25_pct": -2.25,
+        "q75_pct": 3.63,
+        "pos_share": 0.58,
+        "low_n": false
+      }
+    }
+  },
+  "small_moves": {
+    "definition": "доля завершённых месяцев с |close-to-close| ниже порога — справка для калибровки мёртвой зоны вердикта.",
+    "usd": {
+      "n": 161,
+      "share_lt_1pct": 0.22,
+      "share_lt_2pct": 0.38
+    },
+    "cny": {
+      "n": 161,
+      "share_lt_1pct": 0.17,
+      "share_lt_2pct": 0.39
+    }
+  }
+}

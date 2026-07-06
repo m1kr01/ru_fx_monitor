@@ -1,111 +1,205 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RU-FX нота · июль 2026 · USD/RUB · CNY/RUB</title>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root{--bg:#EFF1EE;--paper:#FFF;--ink:#15202A;--muted:#5B6873;--line:#DCE0DC;--accent:#0E5A6A;--pos:#1E7A52;--warn:#9A6410;--neg:#A23A3C;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}
-    .wrap{max-width:820px;margin:0 auto;padding:40px 22px 80px}
-    .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-    h1{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
-    h2{font-size:16px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-    h3{font-size:14px;margin:18px 0 4px}
-    a{color:var(--accent)}
-    .lead{color:var(--muted);font-size:14px}
-    .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
-    .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;color:var(--neg);background:rgba(162,58,60,.10);border:1px solid rgba(162,58,60,.25)}
-    .chip::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
-    .kpis{display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);margin-top:12px}
-    .kpis .k{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-    .kpis .v{font-size:22px;font-weight:600}
-    table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-    th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--line);padding:6px 8px}
-    td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-    td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
-    .demand{color:var(--neg)}.supply{color:var(--pos)}
-    .grey{color:var(--muted)}
-    ul{margin:6px 0;padding-left:20px}
-    li{margin:4px 0}
-    .disclaimer{margin-top:34px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;font-size:12px;color:var(--muted)}
-    .src{font-size:12px;color:var(--muted)}
-    @media print{body{background:#fff;font-size:11px}.wrap{max-width:none;padding:0}}
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RU-FX дата-нота · июль 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#EFF1EE;--paper:#FFF;--ink:#15202A;--muted:#5B6873;--line:#DCE0DC;--accent:#0E5A6A;--pos:#1E7A52;--warn:#9A6410;--neg:#A23A3C;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:40px 22px 80px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:15px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+a{color:var(--accent)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.kpis{display:flex;gap:24px;flex-wrap:wrap;font-family:var(--mono)}
+.kpis .k{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpis .v{font-size:20px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--line);padding:6px 8px}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.rng{font-size:10.5px;color:var(--muted)}
+tr.grey td{color:var(--muted)}
+.src{font-size:11.5px;color:var(--muted);margin-top:3px}
+.b{font-family:var(--mono);font-size:9px;letter-spacing:.05em;padding:1px 6px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
+.b-reported{color:var(--pos);background:rgba(30,122,82,.10);border-color:rgba(30,122,82,.3)}
+.b-derived{color:var(--accent);background:rgba(14,90,106,.08);border-color:rgba(14,90,106,.3)}
+.b-estimated{color:var(--warn);background:rgba(154,100,16,.12);border-color:rgba(154,100,16,.3)}
+.lown{font-family:var(--mono);font-size:9px;color:var(--warn)}
+ul{margin:6px 0;padding-left:20px}
+li{margin:4px 0}
+.disclaimer{margin-top:30px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;font-size:12px;color:var(--muted)}
+@media print{body{background:#fff;font-size:11px}.wrap{max-width:none;padding:0}}
+</style>
 </head>
-<body>
-  <div class="wrap">
-    <p class="eyebrow">RU-FX Flow Monitor · месячная нота</p>
-    <h1>Июль 2026 — USD/RUB и CNY/RUB</h1>
-    <p class="lead">Факторный леджер потоков валюты в РФ и направленный вердикт на месяц. Decision support, не инвестиционная рекомендация.</p>
+<body><div class="wrap">
+<p class="eyebrow">RU-FX Flow Monitor · дата-нота · методология v1 · сгенерировано кодом</p>
+<h1>июль 2026 — USD/RUB · CNY/RUB</h1>
 
-    <div class="card">
-      <span class="chip">Валюта вверх · рубль слабее</span>
-      <div class="kpis">
-        <div><div class="k">Диапазон USD/RUB</div><div class="v">+1…+4%</div></div>
-        <div><div class="k">CNY/RUB</div><div class="v">+1…+3,5%</div></div>
-        <div><div class="k">Уверенность</div><div class="v">55%</div></div>
-        <div><div class="k">NET-поток</div><div class="v">−590 млрд ₽</div></div>
-      </div>
-    </div>
+<h2>Свод чисел</h2>
+<div class="card"><div class="kpis">
+<div><div class="k">Вердикт (правило)</div><div class="v">валюта вверх</div></div>
+<div><div class="k">net, млрд ₽</div><div class="v">-612</div></div>
+<div><div class="k">Диапазон USD (q25–q75, n=13)</div><div class="v">+0,6…+4,5%</div></div>
+<div><div class="k">Диапазон CNY (n=13)</div><div class="v">+1,2…+5,3%</div></div>
+<div><div class="k">Покрытие фактами</div><div class="v">3%</div></div>
+</div>
+<div class="src" style="margin-top:10px">Правило: net = -612 &lt; −272 (мёртвая зона = 5% валового потока 5432) → fx_up · выборка диапазона: календарный месяц №7, 2013–2025, close-to-close по курсам ЦБ · покрытие = доля валового потока с basis reported+derived: ФАКТ 0% · РАСЧЁТ 3% · ОЦЕНКА 97% · <a href="../methodology.html">методология</a></div>
+<div class="kpis" style="margin-top:12px">
+<div><div class="k">USD/RUB (ЦБ, OTC)</div><div class="v">77,23</div></div>
+<div><div class="k">CNY/RUB (MOEX)</div><div class="v">11,459</div></div>
+<div><div class="k">Ключевая ставка</div><div class="v">14,25%</div></div>
+<div><div class="k">Brent</div><div class="v">$71,91</div></div>
+<div><div class="k">Urals-прокси (= Brent − $12)</div><div class="v">$59,91</div></div>
+</div></div>
 
-    <h2>TL;DR</h2>
-    <p>Июль сезонно слабый для рубля: с 2013 года USD/RUB рос <b>в 12 из 13 лет</b> (2013–2025; единственное исключение — июль 2018: USD −0,7%, CNY −3,6%), в среднем +3,6% по USD и +3,4% по CNY (доля лет роста 92%). В этом году сигнал усилен структурой: пик отпускного и импортного спроса, дивидендные конвертации, а также <b>истечение обязательной продажи валютной выручки 30.04.2026</b> — экспортёры больше не обязаны продавать валюту, форсированное предложение снизилось. Минфин по бюджетному правилу <b>покупает</b> валюту (спрос). В леджере базовый перевес спроса ≈ 590 млрд ₽. Сдерживающие силы: высокая ключевая ставка 14,25% (carry, дорогое фондирование валютных позиций) и налоговая неделя в конце месяца. Базовый прогноз: ослабление рубля на 1–4% с локальным укреплением в налоговую неделю 25–28 июля.</p>
+<h2>Леджер · млрд ₽-эквивалента</h2>
+<div class="card">
+<table>
+<thead><tr><th>Спрос на валюту</th><th style="text-align:right">base (low–high)</th></tr></thead>
+<tbody><tr>
+        <td><span class="b b-derived">РАСЧЁТ</span> Покупки валюты/золота Минфином (бюджетное правило)
+          <div class="src">Минфин покупает валюту/золото на дополнительные нефтегазовые доходы — прямой спрос на валюту<br>формула: ₽/день × торговые дни июля: 9,9 × 4 (период 05.06–06.07) + 5,4 × 19 (период 07.07–06.08) = 39,6 + 102,6 = 142,2 млрд ₽ · входы: покупки в день, период 05.06–06.07 = 9.9 млрд ₽/день (<a href="https://minfin.gov.ru/ru/press-center/?id_4=40101-o_neftegazovykh_dokhodakh_i_provedenii_operatsii_po_pokupkeprodazhe_inostrannoi_valyuty_i_zolota_na_vnutrennem_valyutnom_rynke">ист.</a>, 2026-07-03); покупки в день, период 07.07–06.08 (всего 123,2 млрд ₽) = 5.4 млрд ₽/день (<a href="https://minfin.gov.ru/ru/press-center/?id_4=40101-o_neftegazovykh_dokhodakh_i_provedenii_operatsii_po_pokupkeprodazhe_inostrannoi_valyuty_i_zolota_na_vnutrennem_valyutnom_rynke">ист.</a>, 2026-07-03); торговые дни июля-2026: 4 до 07.07 (1,2,3,6) + 19 с 07.07 = 4 + 19 торговых дней (<a href="https://www.moex.com/s371">ист.</a>, 2026-07-06)</div></td>
+        <td class="num">142,0<br><span class="rng">142–142</span></td>
+      </tr>
+<tr>
+        <td><span class="b b-estimated">ОЦЕНКА</span> Импорт товаров и услуг
+          <div class="src">оплата импортных контрактов: импортёры покупают валюту за ₽<br>метод: месячный импорт товаров и услуг по оценкам платёжного баланса ЦБ 2024–2025 ≈ $28–32 млрд; июльский сезонный коэффициент &gt; 1 (пик отпусков); конвертация по курсу 77 ₽/$ из data/latest.json</div></td>
+        <td class="num">2 300,0<br><span class="rng">2 150–2 450</span></td>
+      </tr>
+<tr>
+        <td><span class="b b-estimated">ОЦЕНКА</span> Погашения валютных кредитов (внешний долг)
+          <div class="src">заёмщики покупают валюту для платежей по внешним кредитам<br>метод: квартальный «График погашения внешнего долга» ЦБ: платежи квартала / 3, с поправкой на долю внутригрупповых займов 35–50% (исторические оценки ЦБ); файл за 3кв2026 не привязан прямой ссылкой — диапазон расширен</div></td>
+        <td class="num">250,0<br><span class="rng">180–350</span></td>
+      </tr>
+<tr>
+        <td><span class="b b-estimated">ОЦЕНКА</span> Туризм / переводы физлиц в поездках
+          <div class="src">расходы за рубежом и трансграничные переводы физлиц — покупка валюты<br>метод: сезонная оценка: трансграничные переводы физлиц (статистика ЦБ) в летние месяцы 2023–2025 ≈ $1,7–3,1 млрд/мес × курс 77 ₽/$</div></td>
+        <td class="num">180,0<br><span class="rng">130–240</span></td>
+      </tr>
+<tr>
+        <td><span class="b b-estimated">ОЦЕНКА</span> Нетто-покупки валюты населением
+          <div class="src">население покупает валюту (наличную и безналичную) — спрос<br>метод: медиана нетто-покупок физлиц из «Обзоров рисков финансовых рынков» ЦБ 2024–2025: 40–150 млрд ₽/мес; выпуск за июнь-2026 не опубликован на дату прогона</div></td>
+        <td class="num">90,0<br><span class="rng">40–150</span></td>
+      </tr>
+<tr>
+        <td><span class="b b-estimated">ОЦЕНКА</span> Спекулятивное позиционирование (фьючерсы Si/CR)
+          <div class="src">наращивание длинных позиций во фьючерсах Si/CR — синтетический спрос на валюту<br>метод: оценка от суммарного открытого интереса Si + CR (data/latest.json.futures: ≈12,5 млн + 50,5 млн контрактов); нетто-позиции по категориям участников (отчёт ЦБ об открытых позициях) не привязаны — диапазон 0–150</div></td>
+        <td class="num">60,0<br><span class="rng">0–150</span></td>
+      </tr>
+<tr class="grey">
+        <td><span class="b b-estimated">ОЦЕНКА</span> Погашение ВЭБ ~$550 млн (23.07) · <i>номинально: платёж в ₽ по курсу ЦБ (замещающий формат) — прямой покупки валюты нет; номинально</i>
+          <div class="src">погашение валютного выпуска: при рублёвом платеже по курсу ЦБ спрос на валюту не возникает<br>метод: календарь облигационных выплат MOEX: $550 млн × 77,2 ₽/$; ISIN, дата и валюта расчёта не подтверждены раскрытием эмитента (e-disclosure)</div></td>
+        <td class="num">42,5<br><span class="rng">40–44</span></td>
+      </tr>
+<tr><td><b>Итог спрос (реальный поток)</b></td><td class="num"><b>3 022</b></td></tr></tbody>
+</table>
+<table>
+<thead><tr><th>Предложение валюты</th><th style="text-align:right">base (low–high)</th></tr></thead>
+<tbody><tr>
+        <td><span class="b b-estimated">ОЦЕНКА</span> Конвертация экспортной выручки
+          <div class="src">экспортёры продают валютную выручку за ₽ — предложение валюты<br>метод: прокси: нефтегазовые доходы бюджета (Минфин, помесячно) и Urals-прокси ≈ $60 с лагом поступления выручки 1–1,5 мес (июльская конвертация ← отгрузки мая–июня) × доля продаваемой выручки по фактике «Обзора рисков» ЦБ 2025–2026</div></td>
+        <td class="num">2 150,0<br><span class="rng">1 950–2 350</span></td>
+      </tr>
+<tr>
+        <td><span class="b b-estimated">ОЦЕНКА</span> Продажи под налоговый период (ЕНП 28-го)
+          <div class="src">экспортёры продают валюту под уплату ЕНП 28-го числа — предложение концентрируется в торги 24–28<br>метод: оценка от чистых продаж крупнейших экспортёров по «Обзорам рисков» ЦБ 2024–2025 ($7–13 млрд/мес, с концентрацией в налоговое окно) × курс; историческая статистика окна — hist_base.tax_window</div></td>
+        <td class="num">180,0<br><span class="rng">120–250</span></td>
+      </tr>
+<tr>
+        <td><span class="b b-estimated">ОЦЕНКА</span> Приток в ₽-ставку (carry)
+          <div class="src">продажа валюты для размещения в ₽-инструменты под ставку (КС 14,25%, RUONIA ≈ 14,3%)<br>метод: статистика потоков нерезидентов не публикуется с 2022 — диапазон задан широким (30–150) от ставочного дифференциала (КС 14,25% из data/latest.json)</div></td>
+        <td class="num">80,0<br><span class="rng">30–150</span></td>
+      </tr>
+<tr><td><b>Итог предложение (реальный поток)</b></td><td class="num"><b>2 410</b></td></tr></tbody>
+</table>
+<div class="kpis" style="margin-top:12px">
+<div><div class="k">net = предложение − спрос</div><div class="v">-612</div></div>
+<div><div class="k">сценарии net</div><div class="v">-1 382 … +108</div></div>
+</div>
+<div class="src">Факторы с real_flow:false показаны серым и в net не входят. Сортировка: ФАКТ → РАСЧЁТ → ОЦЕНКА, внутри — по base.</div>
+</div>
 
-    <h2>Внутримесячный паттерн</h2>
-    <p>Слабость валюты в 1-й половине месяца (отпускной/импортный спрос, дивконвертации) → локальное укрепление рубля к концу месяца под уплату ЕНП (28-го) экспортёрами. Тактически: точки для набора валютной позиции — начало месяца; риск просадки валюты — 25–28 июля.</p>
+<h2>Календарь фактических дат</h2>
+<div class="card"><table>
+<thead><tr><th>Дата</th><th>Событие</th><th>Детали / источник</th></tr></thead>
+<tbody>
+<tr><td class="num">2026-07-03</td><td>Пресс-релиз Минфина по бюджетному правилу</td>
+    <td class="src">покупки валюты/золота 07.07–06.08: всего 123,2 млрд ₽, 5,4 млрд ₽/день; предыдущий период (05.06–06.07) — 9,9 млрд ₽/день · <a href="https://minfin.gov.ru/ru/press-center/?id_4=40101-o_neftegazovykh_dokhodakh_i_provedenii_operatsii_po_pokupkeprodazhe_inostrannoi_valyuty_i_zolota_na_vnutrennem_valyutnom_rynke">ссылка</a></td></tr>
+<tr><td class="num">2026-07-06</td><td>ОПЕК+ — мониторинговый комитет (дата ориентировочная)</td>
+    <td class="src">решения по квотам добычи; вход для Brent и Urals-прокси</td></tr>
+<tr><td class="num">2026-07-23</td><td>Погашение ВЭБ ~$550 млн</td>
+    <td class="src">платёж в ₽ по курсу ЦБ (замещающий формат) — прямого спроса на валюту нет; ISIN не подтверждён раскрытием эмитента, событие учтено номинально · <a href="https://www.moex.com/ru/bondization/calendar">ссылка</a></td></tr>
+<tr><td class="num">2026-07-25</td><td>Заседание Совета директоров ЦБ по ключевой ставке</td>
+    <td class="src">текущая ставка 14,25% (решение от 19.06.2026) · <a href="https://cbr.ru/dkp/cal_mp/">ссылка</a></td></tr>
+<tr><td class="num">2026-07-28</td><td>ЕНП — единый налоговый платёж</td>
+    <td class="src">срок уплаты 28-е; статистика курса в торги 24–28 — в секции «Историческая база» · <a href="https://www.nalog.gov.ru/rn77/ens/">ссылка</a></td></tr>
+</tbody></table></div>
 
-    <h2>Леджер потоков (млрд ₽-эквивалента)</h2>
-    <table>
-      <thead><tr><th>Фактор</th><th>Сторона</th><th style="text-align:right">База (low–high)</th></tr></thead>
-      <tbody>
-        <tr><td class="demand">Импорт товаров и услуг</td><td class="demand">спрос</td><td class="num">2300 (2150–2450)</td></tr>
-        <tr><td class="demand">Погашения валютных кредитов</td><td class="demand">спрос</td><td class="num">250 (180–350)</td></tr>
-        <tr><td class="demand">Туризм / отпуска</td><td class="demand">спрос</td><td class="num">180 (130–240)</td></tr>
-        <tr><td class="demand">Покупки Минфина (бюджетное правило)</td><td class="demand">спрос</td><td class="num">120 (100–150)</td></tr>
-        <tr><td class="demand">Нетто-покупки физлиц</td><td class="demand">спрос</td><td class="num">90 (40–150)</td></tr>
-        <tr><td class="demand">Спекулятивное позиционирование Si/CR</td><td class="demand">спрос</td><td class="num">60 (0–150)</td></tr>
-        <tr class="grey"><td>Погашение ВЭБ ~$550 млн — <i>платёж в ₽, номинально</i></td><td>—</td><td class="num">42,5 (не в net)</td></tr>
-        <tr><td class="supply">Экспортная выручка (конвертация)</td><td class="supply">предложение</td><td class="num">2150 (1950–2350)</td></tr>
-        <tr><td class="supply">Налоговый период (ЕНП 28-го)</td><td class="supply">предложение</td><td class="num">180 (120–250)</td></tr>
-        <tr><td class="supply">Carry trade / рублёвая ставка</td><td class="supply">предложение</td><td class="num">80 (30–150)</td></tr>
-        <tr><td><b>NET = предложение − спрос</b></td><td></td><td class="num"><b>−590 (−1390 … +150)</b></td></tr>
-      </tbody>
-    </table>
-    <p class="src">Итог по реальным потокам: спрос 3000 · предложение 2410. Погашение ВЭБ исключено из net — замещающие/еврооблигации ВЭБ обслуживаются в рублях по курсу ЦБ, прямого спроса на валюту нет.</p>
+<h2>Историческая база месяца</h2>
+<div class="card">
+<table>
+<thead><tr><th>Дневные изменения (с 2015)</th><th style="text-align:right">n</th><th style="text-align:right">медиана</th><th style="text-align:right">[q25; q75]</th><th style="text-align:right">доля +</th></tr></thead>
+<tbody>
+<tr><td>USD · налоговое окно (торги 24–28)</td>
+    <td class="num">486</td><td class="num">+0,02</td>
+    <td class="num">[-0,35; +0,46]</td>
+    <td class="num">52%</td></tr>
+<tr><td>USD · остальные дни</td>
+    <td class="num">2348</td><td class="num">-0,01</td>
+    <td class="num">[-0,48; +0,47]</td>
+    <td class="num">49%</td></tr>
+<tr><td>CNY · налоговое окно (торги 24–28)</td>
+    <td class="num">486</td><td class="num">+0,01</td>
+    <td class="num">[-0,42; +0,45]</td>
+    <td class="num">50%</td></tr>
+<tr><td>CNY · остальные дни</td>
+    <td class="num">2348</td><td class="num">-0,01</td>
+    <td class="num">[-0,45; +0,44]</td>
+    <td class="num">49%</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Месячная доходность USD при условии</th><th style="text-align:right">n</th><th style="text-align:right">медиана</th><th style="text-align:right">[q25; q75]</th><th style="text-align:right">доля +</th></tr></thead>
+<tbody>
+<tr><td>Минфин: покупки валюты <span class="lown">мало данных (n&lt;8)</span></td>
+    <td class="num">3</td><td class="num">-0,11</td>
+    <td class="num">[-2,58; +5,04]</td>
+    <td class="num">33%</td></tr>
+<tr><td>Минфин: продажи валюты</td>
+    <td class="num">9</td><td class="num">+0,02</td>
+    <td class="num">[-1,98; +2,28]</td>
+    <td class="num">56%</td></tr>
+<tr><td>Минфин: операции приостановлены <span class="lown">мало данных (n&lt;8)</span></td>
+    <td class="num">1</td><td class="num">-7,94</td>
+    <td class="num">[-7,94; -7,94]</td>
+    <td class="num">0%</td></tr>
+<tr><td>Обязательная продажа выручки: действует</td>
+    <td class="num">31</td><td class="num">-0,11</td>
+    <td class="num">[-3,63; +1,86]</td>
+    <td class="num">42%</td></tr>
+<tr><td>Обязательная продажа выручки: не действует</td>
+    <td class="num">130</td><td class="num">+0,53</td>
+    <td class="num">[-2,24; +4,01]</td>
+    <td class="num">57%</td></tr>
+</tbody></table>
+<div class="src">дневные изменения официального курса, отнесённые к эффективным датам 25–29 числа (≈ торговые дни 24–28; ЕНП — 28-е). Остальные дни месяца — контрольная группа. Числа — %, дневное изменение. · месячная доходность (close-to-close) в месяцы, когда Минфин по бюджетному правилу покупал / продавал валюту / операции приостановлены. Датасет месяцев — data/minfin_ops.json. · месячная доходность при действующем / отсутствующем требовании обязательной продажи валютной выручки (месяц считается «в периоде», если ≥15 его дней внутри периода). Периоды — data/fx_sale_periods.json.</div>
+</div>
 
-    <h2>Разбор ключевых факторов</h2>
-    <h3>Отмена обязательной продажи выручки (структурный сдвиг)</h3>
-    <p>Требование продавать валютную выручку истекло 30.04.2026, нормативы обнулены. Это снимает «автоматическое» предложение валюты от экспортёров и повышает чувствительность курса к их дискреционным решениям — структурно негативно для рубля. <span class="src">Источники: <a href="http://government.ru/news/55932/">government.ru</a>, <a href="https://www.consultant.ru/legalnews/28582/">КонсультантПлюс</a>.</span></p>
-    <h3>Бюджетное правило: Минфин покупает валюту</h3>
-    <p>С 7 июля дневной объём покупок валюты/золота сокращён до 5,4 млрд ₽ (было ~9,9), отсечка Urals — $59/барр. Знак операции — <b>покупка</b>, то есть сторона спроса. Эффект умеренный и частично гасится зеркалированием инвестиций ФНБ. <span class="src">Источники: <a href="https://rg.ru/2026/07/03/minfin-pochti-v-dva-raza-sokratit-pokupku-valiuty-i-zolota-v-rezervy.html">РГ</a>, <a href="https://www.finam.ru/publications/item/tsb-s-1-po-6-iyulya-budet-summarno-zakupat-valyutu-v-obeme-934-mlrd-rubley-v-den-20260629-1019/">Finam</a>.</span></p>
-    <h3>Ставка 14,25% как ограничитель</h3>
-    <p>Высокая ключевая ставка и RUONIA ~14,3% поддерживают рубль (carry, дорогое удержание валютных позиций) и ограничивают глубину ослабления — поэтому базовый диапазон умеренный (+1–4%), а не двузначный. Заседание ЦБ 25.07 — ключевой свитч.</p>
+<h2>Пробелы данных</h2>
+<div class="card"><ul>
+<li><b>«Обзор рисков финансовых рынков» ЦБ за июнь-2026 (нетто-операции физлиц, продажи экспортёров)</b> — выпуск не опубликован на дату прогона — D5 и S3 оценены по медианам выпусков 2024–2025</li>
+<li><b>«График погашения внешнего долга» на 3кв2026 (помесячная разбивка)</b> — актуальный файл не привязан прямой ссылкой — D3 оценён по квартальной норме с расширенным диапазоном</li>
+<li><b>ISIN, дата и валюта расчёта погашения ВЭБ ~$550 млн (23.07)</b> — раскрытие эмитента (e-disclosure) не найдено в открытом доступе — событие учтено номинально (real_flow:false)</li>
+<li><b>нетто-позиции по категориям участников во фьючерсах Si/CR</b> — отчёт ЦБ об открытых позициях не привязан — D6 оценён только по суммарному OI</li>
+<li><b>помесячные пресс-релизы Минфина за июль–ноябрь 2025 (знаки и объёмы операций)</b> — в reported-датасете minfin_ops.json знаки за этот период восстановлены по обзорным публикациям, суммы не зафиксированы</li>
+<li><b>потоки нерезидентов в ОФЗ и денежный рынок (carry)</b> — статистика не публикуется в открытом доступе с 2022 — S4 оценка с широким диапазоном</li>
+</ul></div>
 
-    <h2>Что изменит мнение (свитчи)</h2>
-    <ul>
-      <li><b>Заседание ЦБ 25.07.2026</b> — заметное снижение ставки усилит давление на рубль вниз (расширит диапазон вверх).</li>
-      <li><b>Нефть / ОПЕК+</b> — Urals у отсечки $59; падение цены бьёт по экспортному предложению.</li>
-      <li><b>Санкции</b> — новые SDN на банки / инфраструктуру (НКЦ/MOEX) нарушают конвертацию и расчёты.</li>
-      <li><b>Возврат обязательной продажи выручки</b> — вернул бы форсированное предложение, поддержал бы рубль.</li>
-    </ul>
-
-    <h2>План мониторинга</h2>
-    <ul>
-      <li>Ежедневно (авто): курсы ЦБ, CNY/RUB MOEX, ставка, Brent/Urals-прокси, OI Si/CR — на дашборде.</li>
-      <li>~3 июля: пресс-релиз Минфина по бюджетному правилу — сверить знак и объём (сделано).</li>
-      <li>Публикация «Обзора рисков финрынков» ЦБ — обновить нетто-операции физлиц (D5).</li>
-      <li>23 июля: погашение ВЭБ — подтвердить рублёвый платёж (номинально).</li>
-      <li>25 июля: решение ЦБ по ставке. 28 июля: ЕНП — налоговое укрепление рубля.</li>
-      <li>Конец месяца: <code>/close-month 2026-07</code> — зафиксировать факт, обновить трек-рекорд.</li>
-    </ul>
-
-    <div class="disclaimer">
-      <b>Исследовательский инструмент / decision support.</b> Не является индивидуальной инвестиционной рекомендацией.
-      Модель потоков — оценка, не гарантия. Часть факторов (импорт, экспорт, туризм, carry) — модельные оценки по сезонности и лаговым данным платёжного баланса, помечены как не верифицированные; курсы/ставка/нефть/OI — из публичных API (ЦБ РФ, MOEX ISS, Yahoo Finance).
-    </div>
-  </div>
-</body>
-</html>
+<div class="disclaimer">Исследовательский инструмент / decision support. Не является индивидуальной инвестиционной рекомендацией.
+Типы данных: ФАКТ — из первоисточника со ссылкой и датой; РАСЧЁТ — по формуле из перечисленных входов; ОЦЕНКА — по описанному методу.
+Правила вычислений — <a href="../methodology.html">методология v1</a>. Сгенерировано кодом из data/*.json.</div>
+</div></body></html>

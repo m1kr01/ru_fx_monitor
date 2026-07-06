@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RU-FX методология · v1</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  .wrap{max-width:860px}
+  h2{margin-top:34px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h3{font-size:14px;margin:18px 0 4px}
+  .formula{font-family:var(--mono);font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+  .m-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+  .m-table th{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+  .m-table td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .m-table tr:last-child td{border-bottom:none}
+  p, li{font-size:13.5px}
+</style>
+</head>
+<body><div class="wrap">
+<p class="eyebrow">RU-FX Flow Monitor · методология</p>
+<h1>Методология v1</h1>
+<p class="muted" style="font-size:13px">Реестр правил и формул. Изменение любого правила = инкремент <span class="mono">methodology_version</span>; каждый прогноз и запись трек-рекорда хранят номер версии, по которой были сделаны. <a href="index.html">← дашборд</a></p>
+
+<h2 id="types">Типы контента</h2>
+<p>На дашборде и в нотах допустимы ровно три типа контента. Каждый фактор леджера несёт поле <span class="mono">basis</span>:</p>
+<table class="m-table">
+<thead><tr><th>Тип</th><th>Определение</th><th>Обязательные поля</th></tr></thead>
+<tbody>
+<tr><td><b>reported</b> (ФАКТ)</td><td>факт из первоисточника</td><td><span class="mono">source_url</span> (прямой первоисточник, не агрегатор), <span class="mono">published_at</span>, <span class="mono">summary</span> (что именно сказано)</td></tr>
+<tr><td><b>derived</b> (РАСЧЁТ)</td><td>число по явной формуле из reported-входов</td><td><span class="mono">formula</span>, <span class="mono">inputs[{name, value, unit, source_url, as_of}]</span></td></tr>
+<tr><td><b>estimated</b> (ОЦЕНКА)</td><td>число по описанному методу без полного набора reported-входов</td><td><span class="mono">method</span>; расширенный low–high</td></tr>
+</tbody>
+</table>
+<p>Валидатор (<span class="mono">pipeline/model/validate.ts</span>) останавливает сборку при отсутствии обязательных полей. Роль LLM-сессии — сбор и верификация reported-фактов и списка пробелов данных; все вычисления — детерминированный код.</p>
+
+<h2 id="ledger">Леджер</h2>
+<div class="formula">net = Σ supply − Σ demand · только факторы с real_flow:true · base-сценарий, млрд ₽<br>
+интервал: net.low = supply.low − demand.high; net.high = supply.high − demand.low</div>
+<p>Факторы с <span class="mono">real_flow:false</span> (например, выпуск с платежом в ₽ по курсу ЦБ) показываются серым «номинально» и в net не входят. Сортировка строк: ФАКТ → РАСЧЁТ → ОЦЕНКА, внутри группы — по base.</p>
+
+<h2 id="verdict">Правило вердикта (bias)</h2>
+<div class="formula">dead_zone = 0.05 × gross, где gross = supply.base + demand.base<br>
+|net| &lt; dead_zone → flat · net &lt; −dead_zone → fx_up · net &gt; +dead_zone → rub_up</div>
+<p>Мёртвая зона задана долей валового потока (5%), а не абсолютом: леджеры разных месяцев различаются масштабом. Калибровка по связке «net → фактическое движение» требует архива леджеров (n ≥ 8), которого в v1 нет — это записано в ограничениях. Справочная статистика для будущей калибровки: доля завершённых месяцев с |Δ| &lt; 1% и &lt; 2% с 2013 года — в <a href="index.html#histbase">«Исторической базе»</a> (small_moves).</p>
+
+<h2 id="range">Диапазон движения</h2>
+<div class="formula">range = [q25; q75] месячных close-to-close доходностей того же календарного месяца, 2013→, по каждой валюте отдельно; квантили type-7 (линейная интерполяция); рядом выводится n</div>
+<p>Условие выборки v1 — только сезон (тот же календарный месяц). Условие по знаку net не применяется: архив помесячных леджеров отсутствует (n=1). Условные разрезы истории (операции Минфина, действие указа) показываются отдельными таблицами в «Исторической базе» и в диапазон вердикта не входят.</p>
+<p>«Конец месяца» в истории курсов: курс, эффективный на 1-е число следующего месяца (ЦБ ставит курс на день, следующий за торгами — так в close попадает последний торговый день). Незавершённый месяц в выборку не входит.</p>
+
+<h2 id="coverage">Покрытие фактами</h2>
+<div class="formula">fact_coverage = Σ base(reported + derived, real_flow:true) / Σ base(все real_flow:true)</div>
+<p>Доля валового потока, подтверждённая фактами и расчётами из фактов. Метрика качества данных; вероятностной интерпретации не имеет.</p>
+
+<h2 id="categories">Методы по категориям факторов</h2>
+<table class="m-table">
+<thead><tr><th>Категория</th><th>Метод v1</th><th>Основные входы / источники</th></tr></thead>
+<tbody>
+<tr id="cat-import"><td>D1 <span class="mono">import</span></td><td>месячный импорт по оценкам платёжного баланса ЦБ × сезонный коэффициент месяца × курс</td><td>оценки ПБ ЦБ (лаг ~месяц); data/latest.json (курс)</td></tr>
+<tr id="cat-bond_redemption"><td>D2 <span class="mono">bond_redemption</span></td><td>календарь погашений/оферт ≥ $100 млн; по каждому выпуску валюта фактического платежа (замещающий формат = ₽ → real_flow:false), рефинансирование, держатели</td><td>e-disclosure / MOEX / раскрытие эмитента; сумма × курс</td></tr>
+<tr id="cat-loan_repayment"><td>D3 <span class="mono">loan_repayment</span></td><td>«График погашения внешнего долга» ЦБ: квартал / 3, поправка на внутригрупповые займы (35–50%)</td><td>статистика внешнего долга ЦБ</td></tr>
+<tr id="cat-tourism"><td>D4 <span class="mono">tourism</span></td><td>трансграничные переводы физлиц, сезонная норма месяца × курс</td><td>статистика ЦБ по переводам физлиц</td></tr>
+<tr id="cat-retail"><td>D5 <span class="mono">retail</span></td><td>нетто-операции физлиц из «Обзора рисков финансовых рынков» ЦБ; до выхода свежего выпуска — медиана предыдущих</td><td>ОРФР ЦБ (ежемесячный)</td></tr>
+<tr id="cat-speculative"><td>D6 <span class="mono">speculative</span></td><td>суммарный OI Si+CR из MOEX ISS; без данных о нетто-позициях по категориям — широкий диапазон</td><td>data/latest.json.futures; отчёт ЦБ об открытых позициях (при наличии)</td></tr>
+<tr id="cat-minfin_cbr"><td>D7/S2 <span class="mono">minfin_cbr</span></td><td>₽/день из пресс-релиза Минфина × торговые дни периода внутри месяца; знак (покупка/продажа) строго из релиза</td><td>пресс-релиз Минфина (~3-е число); календарь торгов MOEX</td></tr>
+<tr id="cat-export"><td>S1 <span class="mono">export</span></td><td>прокси: нефтегазовые доходы бюджета и Urals-прокси с лагом поступления выручки 1–1,5 мес × доля продаваемой выручки (фактика ОРФР)</td><td>Минфин (нефтегаз доходы); Urals-прокси = Brent − дисконт (data/config.json)</td></tr>
+<tr id="cat-tax"><td>S3 <span class="mono">tax</span></td><td>чистые продажи экспортёров в налоговое окно (торги 24–28, ЕНП 28-го) по фактике ОРФР; историческая статистика окна — hist_base.tax_window</td><td>ОРФР ЦБ; данные ЦБ по продажам экспортёров</td></tr>
+<tr id="cat-carry"><td>S4 <span class="mono">carry</span></td><td>потоки в ₽-ставку: прямой статистики нет с 2022 — широкий диапазон при текущем ставочном дифференциале</td><td>data/latest.json (КС, RUONIA)</td></tr>
+<tr id="cat-one_off"><td>D8 <span class="mono">one_off</span></td><td>разовые события (M&A, выкупы, дивидендные конвертации) — только при наличии источника; сумма × курс</td><td>раскрытия эмитентов, официальные публикации</td></tr>
+</tbody>
+</table>
+
+<h2 id="histbase">Историческая база</h2>
+<div class="formula">налоговое окно: дневные изменения официального курса по эффективным датам 25–29 числа (≈ торги 24–28) против остальных дней; с 2015-01-01<br>
+условные таблицы: месячная close-to-close доходность при (а) покупках / продажах / приостановке операций Минфина (датасет data/minfin_ops.json); (б) действии / отсутствии указа об обязательной продаже (data/fx_sale_periods.json, месяц «в периоде» при ≥15 днях)<br>
+формат: n · медиана · [q25; q75] · доля положительных · пометка «мало данных» при n &lt; 8</div>
+<p>Дневная доходность приписывается эффективной дате курса; ЦБ ставит курс на день, следующий за торговой сессией, поэтому эффективные даты 25–29 соответствуют торгам 24–28 (срок ЕНП — 28-е).</p>
+
+<h2 id="track">Трек-рекорд</h2>
+<div class="formula">факт месяца: close-to-close по официальному курсу ЦБ (метод «конца месяца» — как в <a href="#range">диапазоне</a>)<br>
+знаковый интервал прогноза: fx_up → [+lo; +hi] · rub_up → [−hi; −lo] · flat → [−hi; +hi]<br>
+hit: факт по USD внутри интервала · error_pp: расстояние до ближайшей границы (0 внутри)<br>
+направление: знак(факт) совпадает со знаком bias; для flat — |факт| &lt; 1%</div>
+<p>Каждая запись хранит <span class="mono">methodology_version</span> прогноза. Записи v0 — иллюстративный backfill формата, не прогнозы.</p>
+
+<h2 id="linter">Линтер объективности</h2>
+<p>Сборка (<span class="mono">npm run build</span>) сканирует тексты дашборда, ноты и строковые поля данных. Находка останавливает сборку с указанием файла и фрагмента. Правила двух типов: безусловно запрещённые обороты (хеджи, мнения от первого лица) и оценочные прилагательные, допустимые только с числом в пределах ±40 символов. Полный список — <span class="mono">data/lint_rules.json</span> (версионируется).</p>
+
+<h2 id="versioning">Версионирование</h2>
+<ul>
+<li>Любое изменение правил этого документа = <span class="mono">methodology_version + 1</span> и запись в историю ниже.</li>
+<li><span class="mono">data/factors/*.json</span> и записи трек-рекорда хранят версию, по которой сделаны.</li>
+<li>Ограничения v1: мёртвая зона не калибрована по истории связки net→движение (архив леджеров n=1); диапазон без условия по знаку net; датасет операций Минфина неполон (см. пробелы данных месяца).</li>
+</ul>
+<table class="m-table">
+<thead><tr><th>Версия</th><th>Дата</th><th>Изменения</th></tr></thead>
+<tbody>
+<tr><td class="mono">1</td><td class="mono">2026-07-06</td><td>первая версия: типы basis, механический вердикт (мёртвая зона 5% gross, сезонные квантили q25–q75), покрытие фактами, историческая база, линтер</td></tr>
+</tbody>
+</table>
+
+<div class="disclaimer" style="margin-top:28px">Исследовательский инструмент / decision support. Не является индивидуальной инвестиционной рекомендацией. Модель потоков — оценка, не гарантия.</div>
+</div></body></html>
